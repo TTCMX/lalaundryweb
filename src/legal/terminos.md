@@ -523,6 +523,33 @@ Ningún artículo podrá ser retenido permanentemente, destruido o comercializad
 
 Lo anterior se aplicará sin perjuicio de los derechos del consumidor y de las responsabilidades legalmente aplicables.
 
+## 36. Protección adicional por valor declarado
+
+El cliente podrá contratar, de forma voluntaria, una protección adicional para pedidos cuyo valor comercial declarado supere los $2,000 MXN.
+
+La protección adicional tiene un costo de **$12 MXN por cada $500 MXN o fracción de valor declarado que exceda los $2,000 MXN**. Los primeros $2,000 MXN de cada pedido ya cuentan con la protección comercial ordinaria sin costo adicional.
+
+| Valor declarado del pedido | Excedente protegido | Costo de la protección adicional |
+|---|---:|---:|
+| $2,000 MXN | $0 | $0 |
+| $3,000 MXN | $1,000 | $24 |
+| $5,000 MXN | $3,000 | $72 |
+| $10,000 MXN | $8,000 | $192 |
+
+Al contratarla, el límite de referencia de protección del pedido se amplía hasta el valor declarado, en lugar del límite ordinario de $2,000 MXN establecido en las secciones 8, 12 y 17.
+
+Para contratar la protección adicional:
+
+- Deberá solicitarse y cubrirse antes de la recolección del pedido.
+- El cliente deberá declarar el valor comercial de los artículos y, cuando se le solicite, acreditarlo conforme a la sección 9.
+- El pedido estará sujeto a la aceptación de La Laundry conforme a las condiciones de artículos y pedidos de alto valor.
+
+En caso de pérdida o daño irreversible atribuible a La Laundry, la indemnización se determinará conforme a las secciones 17 y 18, hasta el valor declarado y protegido.
+
+La protección adicional es opcional. No contratarla no limita los derechos del consumidor ni las responsabilidades legalmente aplicables a La Laundry.
+
+Al igual que la protección comercial ordinaria, la protección adicional no constituye una póliza de seguro.
+
 ---
 
 **La Laundry**
