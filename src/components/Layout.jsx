@@ -111,6 +111,9 @@ function Footer() {
         <a href={URL_MI_ORDEN} className={styles.footerLink}>
           Mi pedido
         </a>
+        <NavLink to="/terminos" className={styles.footerLink}>
+          Términos y condiciones
+        </NavLink>
       </div>
     </footer>
   );

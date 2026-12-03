@@ -1045,6 +1045,15 @@ export default function Agendar() {
               >
                 {nextLabel}
               </button>
+              {/* Justo donde se contrata: la sección 31 de los términos dice
+                  que se aceptan las condiciones "puestas a su disposición".
+                  Se abren en otra pestaña para no perder lo capturado. */}
+              {nextLabel === 'Confirmar agenda' && (
+                <p className={styles.aceptaTerminos}>
+                  Al confirmar aceptas los{' '}
+                  <a href="/terminos" target="_blank" rel="noopener noreferrer">Términos y condiciones</a>.
+                </p>
+              )}
             </div>
           </div>
         )}
