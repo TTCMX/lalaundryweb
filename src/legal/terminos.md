@@ -227,7 +227,7 @@ Los siguientes modelos y familias de calzado estarán sujetos a evaluación espe
 | Vans de gamuza negra | Desteñimientos profundos |
 | Converse Chuck Taylor | Migración de pigmentos |
 | Converse y similares de lona | Manchas de óxido por ojillos de metal |
-| Arigato | Defectos en plantillas de cartón |
+| Axel Arigato | Defectos en plantillas de cartón |
 | Golden Goose | Alteración de acabados envejecidos |
 | Balenciaga Triple S | Sensibilidad de acabados |
 | Balenciaga Track | Sensibilidad de componentes |
