@@ -228,6 +228,7 @@ Los siguientes modelos y familias de calzado estarán sujetos a evaluación espe
 | Converse Chuck Taylor | Migración de pigmentos |
 | Converse y similares de lona | Manchas de óxido por ojillos de metal |
 | Axel Arigato | Defectos en plantillas de cartón |
+| Puma Future Rider Red Bull Racing (Checo Pérez) | Tinte amarillo de la gamuza que se diluye con agua |
 | Golden Goose | Alteración de acabados envejecidos |
 | Balenciaga Triple S | Sensibilidad de acabados |
 | Balenciaga Track | Sensibilidad de componentes |
