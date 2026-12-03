@@ -221,11 +221,7 @@ Los siguientes modelos y familias de calzado estarán sujetos a evaluación espe
 | Adidas Samba | Migración de pigmentos |
 | Adidas Gazelle | Decoloración y alteración de gamuza |
 | Adidas Spezial | Inestabilidad de pigmentos |
-| New Balance 550 | Alteración de acabados y pigmentos |
-| New Balance 574 | Alteración de gamuza |
-| New Balance 990 | Migración de pigmentos |
-| New Balance 2002R | Alteración de materiales |
-| New Balance 9060 | Alteración de materiales y acabados |
+| Todos los New Balance de gamuza | Defectos de calidad de la gamuza |
 | Vans Old Skool | Transferencia de pigmentos |
 | Vans SK8-Hi | Transferencia de pigmentos |
 | Converse Chuck Taylor | Migración de pigmentos |
