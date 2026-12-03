@@ -501,6 +501,26 @@ Ninguna disposición podrá interpretarse como una limitación indebida o renunc
 
 **Registro de contrato de adhesión ante PROFECO:** [Número y fecha de registro]
 
+## 35. Propiedad y disposición de artículos indemnizados
+
+Cuando La Laundry determine que un artículo presenta daños irreversibles atribuibles a sus servicios, podrán ofrecerse las siguientes modalidades de resolución:
+
+**a) Indemnización total:** cuando la compensación corresponda al valor comercial total reconocido del artículo, podrá acordarse la transmisión de su propiedad a La Laundry, la cual surtirá efectos una vez realizado el pago y obtenida la aceptación expresa del cliente.
+
+**b) Indemnización parcial:** cuando el cliente conserve el artículo afectado, podrá acordarse una compensación proporcional al daño sufrido, considerando su valor comercial residual.
+
+**c) Reposición:** cuando La Laundry entregue un artículo equivalente como compensación, podrá acordarse la entrega del artículo afectado a cambio de su reposición.
+
+**d) Recuperación posterior:** cuando un artículo previamente reportado como extraviado sea recuperado después de haberse efectuado una indemnización total, las partes podrán acordar la devolución del artículo contra el reintegro de la indemnización o la transmisión de su propiedad a La Laundry.
+
+**e) Resguardo temporal:** durante la investigación de una reclamación, La Laundry podrá mantener el artículo bajo resguardo con la autorización del cliente, exclusivamente para su evaluación y documentación.
+
+Una vez formalizada la transmisión de propiedad, La Laundry podrá disponer del artículo mediante reparación, reciclaje, donación, comercialización o destrucción.
+
+Ningún artículo podrá ser retenido permanentemente, destruido o comercializado sin que se haya formalizado la transmisión de su propiedad.
+
+Lo anterior se aplicará sin perjuicio de los derechos del consumidor y de las responsabilidades legalmente aplicables.
+
 ---
 
 **La Laundry**
