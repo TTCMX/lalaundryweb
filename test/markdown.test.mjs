@@ -22,5 +22,6 @@ t('esPendiente distingue', esPendiente('**RFC:** [RFC del proveedor]') && !esPen
 t('el texto no trae HTML que se interprete', !de('p').some((p) => p.partes.some((x) => /<[a-z]/i.test(x.texto))));
 
 t('la 35 trae sus cinco incisos', b.filter((x) => x.tipo === 'p' && x.partes[0]?.fuerte && /^[a-e]\) /.test(x.partes[0].texto)).length === 5);
+t('se aceptan al agendar', JSON.stringify(b).includes('se aceptan al agendar un pedido'));
 
 resumen('markdown');

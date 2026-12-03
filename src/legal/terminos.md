@@ -461,6 +461,8 @@ No constituye una póliza de seguro, un producto financiero ni un contrato de as
 
 Al contratar un servicio, el cliente acepta las condiciones previamente informadas y puestas a su disposición.
 
+Los presentes términos y condiciones se aceptan al agendar un pedido, ya sea mediante nuestra página web, WhatsApp o cualquier otro canal oficial de La Laundry.
+
 El cliente declara que:
 
 - La información proporcionada es correcta.
