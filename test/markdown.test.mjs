@@ -11,7 +11,7 @@ t('un solo título', de('h1').length === 1);
 t('las 35 secciones', de('h2').length === 35, String(de('h2').length));
 t('versión 2026', b.some((x) => x.tipo === 'p' && x.partes.some((p) => p.fuerte && p.texto === 'Versión 2026')));
 t('las 5 tablas', de('tabla').length === 5, String(de('tabla').length));
-t('la tabla de modelos completa', de('tabla').some((x) => x.filas.length === 14));
+t('la tabla de modelos completa', de('tabla').some((x) => x.filas.length === 17));
 t('New Balance: un solo renglón, los de gamuza', JSON.stringify(b).split('New Balance').length === 2 && JSON.stringify(b).includes('Todos los New Balance de gamuza'));
 t('la depreciación alinea los % a la derecha', de('tabla').some((x) => x.alinear[1] === 'right' && x.filas[0][1][0].texto === '100%'));
 t('anclas sin número ni acentos', ancla('34. Identificación del proveedor') === 'identificacion-del-proveedor');

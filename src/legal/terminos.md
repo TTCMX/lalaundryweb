@@ -224,7 +224,10 @@ Los siguientes modelos y familias de calzado estarán sujetos a evaluación espe
 | Todos los New Balance de gamuza | Defectos de calidad de la gamuza |
 | Vans Old Skool | Transferencia de pigmentos |
 | Vans SK8-Hi | Transferencia de pigmentos |
+| Vans de gamuza negra | Desteñimientos profundos |
 | Converse Chuck Taylor | Migración de pigmentos |
+| Converse y similares de lona | Manchas de óxido por ojillos de metal |
+| Arigato | Defectos en plantillas de cartón |
 | Golden Goose | Alteración de acabados envejecidos |
 | Balenciaga Triple S | Sensibilidad de acabados |
 | Balenciaga Track | Sensibilidad de componentes |
