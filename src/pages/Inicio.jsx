@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import styles from './Inicio.module.css';
 import { filasPromoTenis } from '../../server/precios-publicos.js';
+import { CATALOGO } from '../../server/catalogo.js';
+import { NIVELES } from '../../server/membresia.js';
 
 const PASOS = [
   { n: '1', titulo: 'Agenda', desc: 'Ingresa tu dirección, teléfono y horario preferido.' },
@@ -17,6 +19,15 @@ const DATOS = [
 // Promos de membresía. El precio regular es el del catálogo ($150 por par de
 // tenis, $50 el kilo de ropa), y el de 5 pares convive con la tabla
 // escalonada de abajo: ahí son $550 para todo público y $500 para VIP.
+//
+// El kilo VIP no es una promo aparte: es el precio de lista con el
+// descuento del nivel VIP, que es lo que cobra la caja. Se calcula de los
+// dos números para que, si cambia cualquiera, el anuncio cambie solo.
+// Antes decía $35 fijo y la caja cobraba otra cosa.
+const KILO = CATALOGO.find((c) => c.unidad === 'kg' && /ropa/i.test(c.nombre)).precio;
+const kiloVip = KILO * (1 - NIVELES.vip.descuento / 100);
+const pesosKilo = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+
 const PROMOS_MEMBRESIA = [
   {
     titulo: '5 pares de tenis',
@@ -28,9 +39,9 @@ const PROMOS_MEMBRESIA = [
   {
     titulo: 'Lavado de ropa por kilo',
     desc: 'Tu ropa y ropa de cama, con tarifa preferente en cada recolección.',
-    precio: '$35',
+    precio: pesosKilo(kiloVip),
     unidad: '/kg',
-    regular: '$50',
+    regular: pesosKilo(KILO),
     soloVip: true,
   },
   {
