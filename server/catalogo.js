@@ -32,7 +32,7 @@ import { resumenTenis, pesos } from './precios-publicos.js';
 
 export const CATALOGO = [
   // Lavandería
-  { nombre: 'Ropa y ropa de cama', categoria: 'Lavandería', precio: 40, unidad: 'kg',
+  { nombre: 'Ropa y ropa de cama', categoria: 'Lavandería', precio: 50, unidad: 'kg',
     detalle: 'Por kg', sinonimos: ['ropa', 'granel', 'kilo', 'kilos', 'lavanderia', 'sabanas', 'cama'] },
   { nombre: 'Edredón', categoria: 'Lavandería', precio: 180, unidad: 'pieza',
     detalle: 'Cualquier tamaño, mismo precio',

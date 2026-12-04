@@ -73,8 +73,8 @@ t('el modelo es Haiku 5.5, como dice el plan', MODELO === 'claude-haiku-5-5');
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'ropa', cantidad: 5 }], zona: null }, {});
-  t('cinco kilos de ropa sí se cotizan', r.subtotal === 200);
-  t('por kilo', r.lineas[0].unidad === 'kg' && r.lineas[0].precio_unitario === 40);
+  t('cinco kilos de ropa sí se cotizan', r.subtotal === 250);
+  t('por kilo', r.lineas[0].unidad === 'kg' && r.lineas[0].precio_unitario === 50);
   t('y ya no sale como "no sé"', r.sin_precio.length === 0);
 }
 {
@@ -120,14 +120,14 @@ t('el modelo es Haiku 5.5, como dice el plan', MODELO === 'claude-haiku-5-5');
 // ── cotizar: el transporte de la zona ─────────────────────────────────────
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'ropa', cantidad: 20 }], zona: 'A' }, {});
-  t('veinte kilos son $800', r.subtotal === 800);
+  t('veinte kilos son $1,000', r.subtotal === 1000);
   t('que pasan el mínimo de la zona A', r.transporte.gratis === true && r.transporte.costo === 0);
-  t('así que el total es el subtotal', r.total === 800);
+  t('así que el total es el subtotal', r.total === 1000);
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'ropa', cantidad: 3 }], zona: 'C' }, {});
   t('tres kilos no llegan al mínimo de C', r.transporte.gratis === false);
-  t('y el transporte se suma al total', r.total === 120 + 180);
+  t('y el transporte se suma al total', r.total === 150 + 180);
   t('diciendo desde cuánto sería gratis', r.nota_transporte.includes('$600'));
 }
 {

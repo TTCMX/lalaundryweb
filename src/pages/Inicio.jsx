@@ -15,7 +15,7 @@ const DATOS = [
 ];
 
 // Promos de membresía. El precio regular es el del catálogo ($150 por par de
-// tenis, $40 el kilo de ropa), y el de 5 pares convive con la tabla
+// tenis, $50 el kilo de ropa), y el de 5 pares convive con la tabla
 // escalonada de abajo: ahí son $550 para todo público y $500 para VIP.
 const PROMOS_MEMBRESIA = [
   {
@@ -30,7 +30,7 @@ const PROMOS_MEMBRESIA = [
     desc: 'Tu ropa y ropa de cama, con tarifa preferente en cada recolección.',
     precio: '$35',
     unidad: '/kg',
-    regular: '$40',
+    regular: '$50',
     soloVip: true,
   },
   {
