@@ -45,6 +45,21 @@ export const PRECIOS = {
   'vip-anio': { precio: 1199 },
 };
 
+// Cuánto y cada cuándo se cobra un plan, en palabras, para decirlo ANTES de
+// mandar a pagar (lo pide PROFECO para cobros recurrentes y la sección 26 de
+// los términos):
+//   "Hoy no se te cobra nada. Después de 30 días gratis, se cobran $149 cada
+//    mes de forma automática hasta que canceles."
+const pesosPlan = (n) => `$${n.toLocaleString('es-MX')}`;
+export function textoCobro(slug) {
+  const p = PRECIOS[slug];
+  if (!p) return '';
+  const cada = slug.endsWith('-anio') ? 'cada año' : 'cada mes';
+  return p.prueba
+    ? `Hoy no se te cobra nada. Después de 30 días gratis, se cobran ${pesosPlan(p.precio)} ${cada} de forma automática hasta que canceles.`
+    : `Hoy se cobran ${pesosPlan(p.precio)} y después ${pesosPlan(p.precio)} ${cada} de forma automática hasta que canceles.`;
+}
+
 // Lo que el bot puede decir de memoria sin inventar: nivel, cuánto al mes y
 // qué descuento da.
 export const RESUMEN_PLANES = () =>

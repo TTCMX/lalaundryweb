@@ -4,7 +4,7 @@ import { CheckIcon } from '../components/Icon.jsx';
 import styles from './Membresia.module.css';
 // Los planes salen de server/membresia.js: el bot del chat tiene que poder
 // decir lo mismo que esta página, y dos copias de un precio se despegan.
-import { NIVELES, PRECIOS } from '../../server/membresia.js';
+import { NIVELES, PRECIOS, textoCobro } from '../../server/membresia.js';
 
 // La app de operación vive en otro dominio y es quien habla con MercadoPago
 // (necesita el access token, que nunca puede estar en el navegador).
@@ -17,6 +17,7 @@ const OPS_API = import.meta.env.VITE_OPS_API_URL || 'https://app.lalaundry.xyz';
 const slugDe = (nivel, periodo) => `${nivel}-${periodo}`;
 
 const fmt = (n) => `$${n.toLocaleString('es-MX')}`;
+
 
 export default function Membresia() {
   const [periodo, setPeriodo] = useState('mes');
@@ -57,16 +58,19 @@ export default function Membresia() {
         // El checkout de MercadoPago no conserva nada nuestro, así que hay
         // que recordar de este lado quién arrancó el flujo para poder ligar
         // la suscripción cuando el cliente regrese (ver MembresiaGracias).
+        // Es un folio cifrado, no el id del cliente. Si se pierde (otro
+        // navegador, modo privado), la página de gracias pide el WhatsApp.
         try {
-          localStorage.setItem('tcc_suscripcion_cliente', data.clienteId);
-        } catch { /* modo privado: se pierde la liga automática, no el pago */ }
+          if (data.folio) localStorage.setItem('tcc_suscripcion_folio', data.folio);
+          localStorage.setItem('tcc_suscripcion_tel', telefono.replace(/\D/g, '').slice(-10));
+        } catch { /* modo privado: la página de gracias pide el WhatsApp */ }
         window.location.href = data.init_point;
         return;
       }
       setError(
-        data?.detalle
-          ? `No pudimos iniciar tu membresía (${data.detalle}). Intenta de nuevo o escríbenos por WhatsApp.`
-          : 'No pudimos iniciar tu membresía. Intenta de nuevo o escríbenos por WhatsApp.'
+        res.status === 429
+          ? 'Demasiados intentos seguidos. Espera un minuto y vuelve a intentar.'
+          : 'No pudimos iniciar tu membresía. Intenta de nuevo en un momento.'
       );
     } catch {
       setError('No pudimos conectarnos. Revisa tu conexión e intenta de nuevo.');
@@ -191,14 +195,22 @@ export default function Membresia() {
               placeholder="tu@correo.com"
             />
 
+            {/* Lo que PROFECO pide que se informe ANTES de contratar un cobro
+                recurrente (y la sección 26 de los términos): cuánto, cada
+                cuándo, que es automático y cómo se cancela. Se arma del
+                precio del plan elegido, así no se queda viejo. */}
+            <p className={styles.cobro}>{textoCobro(elegido)}</p>
             {error && <p className={styles.error}>{error}</p>}
 
             <button className={styles.submit} onClick={suscribir} disabled={enviando}>
               {enviando ? 'Preparando tu pago…' : 'Continuar a MercadoPago →'}
             </button>
             <p className={styles.legal}>
-              El cobro lo procesa MercadoPago. Puedes cancelar cuando quieras desde tu cuenta de
-              MercadoPago y conservas los beneficios hasta que termine el periodo que ya pagaste.
+              El cobro lo procesa MercadoPago con la tarjeta que registres. Puedes cancelar cuando
+              quieras desde tu cuenta de MercadoPago o desde{' '}
+              <a href="https://app.lalaundry.xyz/miorden" target="_blank" rel="noopener noreferrer">Mi pedido</a>,
+              y conservas los beneficios hasta que termine el periodo que ya pagaste. Al continuar
+              aceptas los <a href="/terminos" target="_blank" rel="noopener noreferrer">Términos y condiciones</a>.
             </p>
           </div>
         )}
