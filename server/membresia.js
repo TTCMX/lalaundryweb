@@ -24,13 +24,12 @@ export const NIVELES = {
   },
   vip: {
     nombre: 'The Clean Club VIP',
-    resumen: 'El nivel más completo: mayor descuento, puntos cada mes y atención prioritaria.',
+    resumen: 'El nivel más completo: mayor descuento, promociones permanentes y atención prioritaria.',
     destacado: true,
     descuento: 15,
     beneficios: [
       '15% de descuento en todas tus compras',
       'Promociones permanentes exclusivas para miembros VIP',
-      '$75 en puntos Club cada mes',
       'Acceso anticipado a nuevos servicios y productos',
       'Comparte tus puntos entre todas las marcas de The Clean Club',
       'Atención prioritaria',
