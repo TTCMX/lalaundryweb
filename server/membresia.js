@@ -31,7 +31,6 @@ export const NIVELES = {
       '15% de descuento en todas tus compras',
       'Promociones permanentes exclusivas para miembros VIP',
       'Acceso anticipado a nuevos servicios y productos',
-      'Comparte tus puntos entre todas las marcas de The Clean Club',
       'Atención prioritaria',
     ],
   },
