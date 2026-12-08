@@ -39,7 +39,7 @@ t('los miles llevan coma', precioTexto({ precio: 1500, desde: true }) === 'Desde
     cats.map((c) => c.nombre).join('|') === 'Lavandería|Tintorería|Otros servicios|Limpieza en tu hogar');
   t('ningún artículo se queda fuera',
     cats.reduce((s, c) => s + c.items.length, 0) === CATALOGO.length);
-  t('las notas de categoría llegan', cats[0].nota.includes('72h'));
+  t('las notas de categoría llegan', cats[0].nota.includes('4 días'));
   t('"Otros servicios" no tiene nota y no truena', cats[2].nota === '');
 }
 

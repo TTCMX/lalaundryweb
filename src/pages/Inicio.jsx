@@ -8,47 +8,46 @@ const PASOS = [
   { n: '1', titulo: 'Agenda', desc: 'Ingresa tu dirección, teléfono y horario preferido.' },
   { n: '2', titulo: 'Recolectamos', desc: 'Pasamos por tus prendas en el horario elegido.' },
   { n: '3', titulo: 'Limpiamos', desc: 'Clasificamos y procesamos cada prenda con cuidado.' },
-  { n: '4', titulo: 'Entregamos', desc: 'Recibes tu pedido listo en unas 72 horas.' },
+  { n: '4', titulo: 'Entregamos', desc: 'Recibes tu pedido listo en 4 días (72 horas si eres VIP).' },
 ];
 
 const DATOS = [
-  { valor: '72h', label: 'tiempo estimado de entrega' },
+  { valor: '4 días', label: 'tiempo de entrega · 72 h si eres VIP' },
   { valor: '100%', label: 'a domicilio, sin filas' },
 ];
 
-// Promos de membresía. El precio regular es el del catálogo ($150 por par de
-// tenis, $50 el kilo de ropa), y el de 5 pares convive con la tabla
-// escalonada de abajo: ahí son $550 para todo público y $500 para VIP.
-//
-// El kilo VIP no es una promo aparte: es el precio de lista con el
-// descuento del nivel VIP, que es lo que cobra la caja. Se calcula de los
-// dos números para que, si cambia cualquiera, el anuncio cambie solo.
-// Antes decía $35 fijo y la caja cobraba otra cosa.
+// Lo exclusivo de la membresía VIP. Todo sale de los números que cobra la
+// caja: el % de server/membresia.js (espejo de TASA_NIVEL en la app) y el
+// precio del kilo del catálogo. Si cambia cualquiera, el anuncio cambia solo.
+// (Hasta el 8-dic-2026 aquí había "5 pares a $500" y "hogar 20%": se
+// quitaron al subir el VIP al 25%.)
 const KILO = CATALOGO.find((c) => c.unidad === 'kg' && /ropa/i.test(c.nombre)).precio;
-const kiloVip = KILO * (1 - NIVELES.vip.descuento / 100);
+const DESC_VIP = NIVELES.vip.descuento;
+const kiloVip = KILO * (1 - DESC_VIP / 100);
 const pesosKilo = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
 const PROMOS_MEMBRESIA = [
   {
-    titulo: '5 pares de tenis',
-    desc: 'Lava cinco pares en una misma recolección con precio de miembro.',
-    precio: '$500',
-    regular: '$750',
+    titulo: 'Descuento en todo',
+    desc: 'En cada pedido: tenis, ropa, tintorería y limpieza en tu hogar.',
+    precio: `${DESC_VIP}%`,
+    nota: 'de descuento en todas tus compras',
     soloVip: true,
   },
   {
     titulo: 'Lavado de ropa por kilo',
-    desc: 'Tu ropa y ropa de cama, con tarifa preferente en cada recolección.',
+    desc: 'Tu ropa y ropa de cama, con tu descuento VIP en cada recolección.',
     precio: pesosKilo(kiloVip),
     unidad: '/kg',
     regular: pesosKilo(KILO),
     soloVip: true,
   },
   {
-    titulo: 'Limpieza en tu hogar',
-    desc: 'Salas, tapetes y colchones, con la limpieza hecha en tu domicilio.',
-    precio: '20%',
-    nota: 'de descuento sobre el catálogo',
+    titulo: 'Listos en 72 horas',
+    desc: 'Tus pedidos se entregan un día antes que los demás.',
+    precio: '72 h',
+    nota: 'en vez de 4 días',
+    soloVip: true,
   },
 ];
 
@@ -67,7 +66,7 @@ export default function Inicio() {
           <h1 className={styles.heroTitle}>Tu lavandería de confianza, directo a tu puerta.</h1>
           <p className={styles.heroText}>
             Lavado, tintorería y planchado con procesos claros y precios justos. Recogemos,
-            limpiamos y entregamos en unas 72 horas.
+            limpiamos y entregamos en 4 días, o en 72 horas si eres VIP.
           </p>
           <div className={styles.heroActions}>
             <Link to="/agendar" className={styles.btnPrimary}>

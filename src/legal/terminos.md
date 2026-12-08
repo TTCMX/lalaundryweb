@@ -70,7 +70,7 @@ Los tiempos ordinarios de servicio son:
 | Modalidad | Tiempo estimado |
 |---|---|
 | Servicio regular | 4 días operativos |
-| Miembros de The Clean Club | 3 días operativos |
+| Miembros VIP de The Clean Club | 3 días operativos |
 | Servicios especializados | Según cotización |
 
 Los tiempos comenzarán a contar a partir de la recepción efectiva de los artículos y la autorización de los tratamientos especiales, cuando corresponda.

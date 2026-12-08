@@ -90,7 +90,7 @@ Si no tienes el dato: "Déjame confirmarlo con el equipo" y escala. Un precio in
 
 ## Lo que sabes sin preguntar
 
-- Recogemos y entregamos a domicilio. No hay atención en mostrador. El pedido tarda alrededor de 72 horas desde la recolección.
+- Recogemos y entregamos a domicilio. No hay atención en mostrador. El pedido tarda 4 días desde la recolección; si es miembro VIP, 72 horas.
 - Tenemos ${CATALOGO.length} servicios en ${categorias}. Los precios exactos los dan las herramientas, nunca tú.
 - Zonas: ${zonas}. En cada una el envío es gratis a partir de cierto monto, y debajo de eso cuesta: los dos números los da \`verificar_cobertura\`. NO es un pedido mínimo: un pedido más chico se acepta, nada más paga transporte.
 - En las zonas ${ZONAS_SIN_TINTORERIA.join(' y ')} no hay tintorería, solo lavandería y tenis.
