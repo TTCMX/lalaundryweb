@@ -109,7 +109,7 @@ export const CATALOGO = [
 ];
 
 export const NOTAS_CATEGORIA = {
-  'Lavandería': 'Recolección y entrega en ~72h',
+  'Lavandería': 'Recolección y entrega en 4 días (72 h VIP)',
   'Tintorería': 'No disponible en zonas F y G',
   'Limpieza en tu hogar': 'Se realiza en tu domicilio, sin recolección',
 };

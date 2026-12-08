@@ -20,18 +20,21 @@ export const NIVELES = {
       '10% de descuento en todas tus compras',
       'Promociones exclusivas para miembros todos los meses',
       'Acceso a preventas y lanzamientos',
+      'Acumula 5% en puntos en cada pedido',
     ],
   },
   vip: {
     nombre: 'The Clean Club VIP',
     resumen: 'El nivel más completo: mayor descuento, promociones permanentes y atención prioritaria.',
     destacado: true,
-    descuento: 15,
+    descuento: 25,
     beneficios: [
-      '15% de descuento en todas tus compras',
+      '25% de descuento en todas tus compras',
       'Promociones permanentes exclusivas para miembros VIP',
       'Acceso anticipado a nuevos servicios y productos',
       'Atención prioritaria',
+      'Tus pedidos listos en 72 horas (los demás, en 4 días)',
+      'Acumula 5% en puntos en cada pedido',
     ],
   },
 };

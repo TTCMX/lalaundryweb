@@ -43,7 +43,7 @@ export default function TarjetaPrecios({ tarifas, zona }) {
           </table>
         </div>
 
-        <div className={styles.linea}><span aria-hidden="true">⏱</span> Listos en 3–4 días.</div>
+        <div className={styles.linea}><span aria-hidden="true">⏱</span> Listos en 4 días · 72 horas si eres VIP.</div>
 
         <div className={styles.linea}>
           <span aria-hidden="true">🚚</span>
