@@ -1,4 +1,4 @@
-const DEFAULT_OPS_AGENDAR_URL = 'https://app.lalaundry.xyz/api/agendar';
+const DEFAULT_OPS_AGENDAR_URL = 'https://app.lalaundry.mx/api/agendar';
 
 // Relays a confirmed booking to the internal ops app so it shows up there
 // too (dual-write: our own `bookings` table stays the source of truth for
@@ -80,7 +80,7 @@ export async function notifyOpsApp(booking, { transporte } = {}) {
 // el total, ni los artículos, ni el domicilio: esto se consulta con un
 // teléfono que alguien tecleó en un chat.
 export async function estadoDePedido(tel) {
-  const base = process.env.OPS_API_URL || 'https://app.lalaundry.xyz';
+  const base = process.env.OPS_API_URL || 'https://app.lalaundry.mx';
   const secreto = process.env.OPS_AGENDAR_SECRET;
 
   try {
@@ -90,9 +90,9 @@ export async function estadoDePedido(tel) {
         'Content-Type': 'application/json',
         // El origen de verdad de esta llamada. Una petición de servidor a
         // servidor no manda Origin sola, y el otro lado lo pide; no es un
-        // disfraz, la llamada SÍ sale del servidor de lalaundry.xyz. Esto
+        // disfraz, la llamada SÍ sale del servidor de lalaundry.mx. Esto
         // hace que la consulta funcione sin configurar nada.
-        Origin: 'https://lalaundry.xyz',
+        Origin: 'https://lalaundry.mx',
         // Y cuando el secreto compartido está puesto en los dos proyectos,
         // la llamada queda además autenticada de verdad, que es lo que el
         // origen por sí solo nunca da.

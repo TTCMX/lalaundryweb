@@ -14,6 +14,9 @@
 // Espejo de laundry-os/lib/cors.js: si se agrega un dominio hay que tocar
 // los dos.
 export const ORIGENES_PERMITIDOS = [
+  'https://lalaundry.mx',
+  'https://www.lalaundry.mx',
+  'https://app.lalaundry.mx',
   'https://lalaundry.xyz',
   'https://www.lalaundry.xyz',
   'https://app.lalaundry.xyz',

@@ -6,7 +6,7 @@ import styles from './Layout.module.css';
 // El seguimiento vive en la app de operaciones, no en este sitio. El enlace
 // es el mismo para todos: /miorden pide el teléfono y de ahí saca el pedido,
 // así que no hay nada que personalizar ni que proteger en la URL.
-const URL_MI_ORDEN = 'https://app.lalaundry.xyz/miorden';
+const URL_MI_ORDEN = 'https://app.lalaundry.mx/miorden';
 
 const NAV_LINKS = [
   { to: '/', label: 'Inicio' },

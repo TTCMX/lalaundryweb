@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './InvitacionMembresia.module.css';
 
-const OPS_API = import.meta.env.VITE_OPS_API_URL || 'https://app.lalaundry.xyz';
+const OPS_API = import.meta.env.VITE_OPS_API_URL || 'https://app.lalaundry.mx';
 
 // Se muestra al terminar de agendar, que es cuando el cliente acaba de ver lo
 // que va a pagar y la membresía tiene sentido para él.

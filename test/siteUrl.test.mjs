@@ -38,9 +38,13 @@ comprobar(() => sinEnv(() => {
 comprobar(() => sinEnv(() => {
   assert.equal(
     getSiteUrl({ headers: { host: 'sitio-del-atacante.com' } }),
-    'https://lalaundry.xyz',
+    'https://lalaundry.mx',
     'un host ajeno NO entra en las URLs de MercadoPago: se cae al canónico',
   );
+}));
+
+comprobar(() => sinEnv(() => {
+  assert.equal(getSiteUrl({ headers: { host: 'lalaundry.mx' } }), 'https://lalaundry.mx', 'el dominio nuevo (.mx) también vale');
 }));
 
 comprobar(() => sinEnv(() => {
@@ -52,8 +56,8 @@ comprobar(() => sinEnv(() => {
 }));
 
 comprobar(() => sinEnv(() => {
-  assert.equal(getSiteUrl({}), 'https://lalaundry.xyz', 'sin nada, el canónico');
-  assert.equal(getSiteUrl(undefined), 'https://lalaundry.xyz', 'y sin petición tampoco truena');
+  assert.equal(getSiteUrl({}), 'https://lalaundry.mx', 'sin nada, el canónico');
+  assert.equal(getSiteUrl(undefined), 'https://lalaundry.mx', 'y sin petición tampoco truena');
 }));
 
 console.log(`siteUrl: ${pruebas} pruebas OK`);

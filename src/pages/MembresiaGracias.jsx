@@ -4,7 +4,7 @@ import { CheckIcon } from '../components/Icon.jsx';
 import { whatsappURL } from '../lib/contacto.js';
 import styles from './Membresia.module.css';
 
-const OPS_API = import.meta.env.VITE_OPS_API_URL || 'https://app.lalaundry.xyz';
+const OPS_API = import.meta.env.VITE_OPS_API_URL || 'https://app.lalaundry.mx';
 
 const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const borrar = () => {
@@ -141,7 +141,7 @@ export default function MembresiaGracias() {
         )}
         <p className={styles.legal}>
           Puedes cambiar tu tarjeta o cancelar tu membresía desde tu cuenta de Mercado Pago, o desde{' '}
-          <a href="https://app.lalaundry.xyz/miorden">Mi pedido</a>.
+          <a href="https://app.lalaundry.mx/miorden">Mi pedido</a>.
         </p>
       </div>
     </section>

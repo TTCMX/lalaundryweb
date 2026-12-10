@@ -25,7 +25,7 @@ export function getSiteUrl(req) {
   const derivada = host ? `https://${String(host).split(',')[0].trim()}` : null;
   if (derivada && origenValido(derivada)) return derivada;
 
-  return 'https://lalaundry.xyz';
+  return 'https://lalaundry.mx';
 }
 
 export function getDepositAmount() {
