@@ -131,7 +131,7 @@ export async function sendBookingConfirmationEmail(booking, { transporte } = {})
   const resend = getResend();
   if (!resend) return { enviado: false, motivo: SIN_LLAVE };
 
-  const from = process.env.RESEND_FROM_EMAIL || 'La Laundry <onboarding@resend.dev>';
+  const from = process.env.RESEND_FROM_EMAIL || 'La Laundry <natalia@lalaundry.mx>';
 
   return mandar(resend, {
     from,
@@ -193,7 +193,7 @@ export async function avisarFalloDeCorreo(booking, resultado) {
     return { enviado: false, motivo: SIN_LLAVE };
   }
 
-  const from = process.env.RESEND_FROM_EMAIL || 'La Laundry <onboarding@resend.dev>';
+  const from = process.env.RESEND_FROM_EMAIL || 'La Laundry <natalia@lalaundry.mx>';
   const QUE_PASO = {
     [SIN_LLAVE]: 'Falta RESEND_API_KEY en Vercel. No está saliendo NINGÚN correo.',
     [RECHAZO]: 'Resend rechazó el envío. Suele ser el dominio sin verificar, la llave vencida o un correo mal escrito.',
@@ -271,7 +271,7 @@ export async function avisarFalloDeOperaciones(booking, motivo) {
   if (!resend) return { enviado: false, motivo: SIN_LLAVE };
 
   return mandar(resend, {
-    from: process.env.RESEND_FROM_EMAIL || 'La Laundry <onboarding@resend.dev>',
+    from: process.env.RESEND_FROM_EMAIL || 'La Laundry <natalia@lalaundry.mx>',
     replyTo: replyTo(),
     to: ownerEmails,
     subject: `Una reserva NO llegó a operaciones — ${booking.nombre || booking.telefono || booking.id}`,
@@ -305,7 +305,7 @@ export async function avisarChatEsperando({ conversacionId, motivo, ultimoMensaj
   const resend = getResend();
   if (!resend) return { enviado: false, motivo: SIN_LLAVE };
 
-  const from = process.env.RESEND_FROM_EMAIL || 'La Laundry <onboarding@resend.dev>';
+  const from = process.env.RESEND_FROM_EMAIL || 'La Laundry <natalia@lalaundry.mx>';
   const bandeja = `${process.env.SITE_URL?.replace(/\/$/, '') || 'https://lalaundry.mx'}/inbox`;
 
   // Una reserva que hay que capturar a mano NO es lo mismo que una duda del
@@ -347,7 +347,7 @@ export async function sendOwnerBookingNotification(booking, { transporte } = {})
   const resend = getResend();
   if (!resend) return { enviado: false, motivo: SIN_LLAVE };
 
-  const from = process.env.RESEND_FROM_EMAIL || 'La Laundry <onboarding@resend.dev>';
+  const from = process.env.RESEND_FROM_EMAIL || 'La Laundry <natalia@lalaundry.mx>';
 
   return mandar(resend, {
     from,
