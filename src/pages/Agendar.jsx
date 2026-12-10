@@ -31,7 +31,7 @@ import {
 } from '../../server/agenda.js';
 
 // Seguimiento: vive en la app de operaciones y pide el teléfono.
-const URL_MI_ORDEN = 'https://app.lalaundry.xyz/miorden';
+const URL_MI_ORDEN = 'https://app.lalaundry.mx/miorden';
 
 const STEP_LABELS = ['Teléfono', 'Dirección', 'Nombre', 'Horario', 'Detalles', 'Listo'];
 const LAST_STEP = STEP_LABELS.length - 1;

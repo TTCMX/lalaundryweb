@@ -1,8 +1,49 @@
 {
+  "redirects": [
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "lalaundry.xyz"
+        }
+      ],
+      "destination": "https://lalaundry.mx/:path",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lalaundry.xyz"
+        }
+      ],
+      "destination": "https://lalaundry.mx/:path",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lalaundry.mx"
+        }
+      ],
+      "destination": "https://lalaundry.mx/:path",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ],
   "crons": [
-    { "path": "/api/reintentar-correos", "schedule": "23 11 * * *" }
+    {
+      "path": "/api/reintentar-correos",
+      "schedule": "23 11 * * *"
+    }
   ]
 }

@@ -8,7 +8,7 @@ import { NIVELES, PRECIOS, textoCobro } from '../../server/membresia.js';
 
 // La app de operación vive en otro dominio y es quien habla con MercadoPago
 // (necesita el access token, que nunca puede estar en el navegador).
-const OPS_API = import.meta.env.VITE_OPS_API_URL || 'https://app.lalaundry.xyz';
+const OPS_API = import.meta.env.VITE_OPS_API_URL || 'https://app.lalaundry.mx';
 
 // Los planes Founders ya no se ofrecen: se quitó el ?founders=1 con el que
 // se llegaba a ellos. Siguen vivos en MercadoPago y en lib/planes.js de la
@@ -208,7 +208,7 @@ export default function Membresia() {
             <p className={styles.legal}>
               El cobro lo procesa MercadoPago con la tarjeta que registres. Puedes cancelar cuando
               quieras desde tu cuenta de MercadoPago o desde{' '}
-              <a href="https://app.lalaundry.xyz/miorden" target="_blank" rel="noopener noreferrer">Mi pedido</a>,
+              <a href="https://app.lalaundry.mx/miorden" target="_blank" rel="noopener noreferrer">Mi pedido</a>,
               y conservas los beneficios hasta que termine el periodo que ya pagaste. Al continuar
               aceptas los <a href="/terminos" target="_blank" rel="noopener noreferrer">Términos y condiciones</a>.
             </p>

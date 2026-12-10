@@ -27,7 +27,7 @@ import { estadoDePedido } from '../opsApp.js';
 import { cuandoContestan } from '../atencion.js';
 import { leerBloqueos, ventanaBloqueada } from '../bloqueos.js';
 
-export const URL_MI_ORDEN = 'https://app.lalaundry.xyz/miorden';
+export const URL_MI_ORDEN = 'https://app.lalaundry.mx/miorden';
 
 // Las zonas donde la promo de tenis se lleva el transporte. Es la letra chica
 // de la promo que anuncia la portada ("*Aplica para transporte en zona A, B y

@@ -306,7 +306,7 @@ export async function avisarChatEsperando({ conversacionId, motivo, ultimoMensaj
   if (!resend) return { enviado: false, motivo: SIN_LLAVE };
 
   const from = process.env.RESEND_FROM_EMAIL || 'La Laundry <onboarding@resend.dev>';
-  const bandeja = `${process.env.SITE_URL?.replace(/\/$/, '') || 'https://lalaundry.xyz'}/inbox`;
+  const bandeja = `${process.env.SITE_URL?.replace(/\/$/, '') || 'https://lalaundry.mx'}/inbox`;
 
   // Una reserva que hay que capturar a mano NO es lo mismo que una duda del
   // chat, y no puede llegar con el mismo asunto. Al cliente ya se le dijo que
