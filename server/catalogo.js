@@ -34,7 +34,7 @@ export const CATALOGO = [
   // Lavandería
   { nombre: 'Ropa y ropa de cama', categoria: 'Lavandería', precio: 50, unidad: 'kg',
     detalle: 'Por kg', sinonimos: ['ropa', 'granel', 'kilo', 'kilos', 'lavanderia', 'sabanas', 'cama'] },
-  { nombre: 'Edredón', categoria: 'Lavandería', precio: 180, unidad: 'pieza',
+  { nombre: 'Edredón', categoria: 'Lavandería', precio: 200, unidad: 'pieza',
     detalle: 'Cualquier tamaño, mismo precio',
     sinonimos: ['edredon', 'colcha', 'cobija', 'cobertor'] },
   { nombre: 'Tenis', categoria: 'Lavandería', precio: 150, unidad: 'par', escalonado: true,
@@ -43,10 +43,10 @@ export const CATALOGO = [
     sinonimos: ['tenis', 'sneakers', 'zapatillas', 'zapato deportivo', 'calzado deportivo'] },
   { nombre: 'Gorras', categoria: 'Lavandería', precio: 80, unidad: 'pieza',
     detalle: 'Gamuza y ante +$20', sinonimos: ['gorra', 'cachucha'] },
-  { nombre: 'Almohada', categoria: 'Lavandería', precio: 170, unidad: 'pieza',
+  { nombre: 'Almohada', categoria: 'Lavandería', precio: 200, unidad: 'pieza',
     detalle: 'Cualquier tamaño, mismo precio', sinonimos: ['almohadas', 'cojin'] },
-  { nombre: 'Mochila', categoria: 'Lavandería', precio: 140, unidad: 'pieza',
-    detalle: 'Maleta o grande +$30, cuero +$40', sinonimos: ['mochilas', 'maleta', 'backpack'] },
+  { nombre: 'Mochila', categoria: 'Lavandería', precio: 180, unidad: 'pieza',
+    detalle: 'Grande o maleta $220, de cuero $250', sinonimos: ['mochilas', 'maleta', 'backpack'] },
   { nombre: 'Cubrecolchón', categoria: 'Lavandería', precio: 350, unidad: 'pieza',
     detalle: 'Cualquier tamaño, mismo precio',
     sinonimos: ['cubrecolchon', 'protector de colchon'] },
@@ -55,7 +55,7 @@ export const CATALOGO = [
     sinonimos: ['lavado en seco de tenis', 'sneakers en seco', 'tenis en seco'] },
   { nombre: 'Botas — lavado en seco', categoria: 'Lavandería', precio: 300, unidad: 'par',
     sinonimos: ['botas', 'bota'] },
-  { nombre: 'Bolsas — mantenimiento', categoria: 'Lavandería', precio: 250, unidad: 'pieza', desde: true,
+  { nombre: 'Bolsas — mantenimiento', categoria: 'Lavandería', precio: 300, unidad: 'pieza', desde: true,
     nota: 'Depende del estado y del material; hay que verla.',
     sinonimos: ['mantenimiento de bolsa'] },
 
@@ -78,7 +78,7 @@ export const CATALOGO = [
     sinonimos: ['seda', 'lino'] },
 
   // Otros servicios
-  { nombre: 'Planchado', categoria: 'Otros servicios', precio: 36, unidad: 'pieza', sinonimos: ['planchar', 'plancha'] },
+  { nombre: 'Planchado', categoria: 'Otros servicios', precio: 50, unidad: 'pieza', sinonimos: ['planchar', 'plancha'] },
   { nombre: 'Planchado largo', categoria: 'Otros servicios', precio: 60, unidad: 'pieza',
     sinonimos: ['planchado de prenda larga'] },
   { nombre: 'Desmanchado', categoria: 'Otros servicios', precio: 100, unidad: 'pieza',
