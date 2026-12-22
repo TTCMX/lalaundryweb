@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import styles from './Inicio.module.css';
-import { filasPromoTenis } from '../../server/precios-publicos.js';
 import { CATALOGO } from '../../server/catalogo.js';
 import { NIVELES } from '../../server/membresia.js';
 
@@ -50,11 +49,6 @@ const PROMOS_MEMBRESIA = [
     soloVip: true,
   },
 ];
-
-// Se arma de los mismos números que cobra la caja (ver
-// server/precios-publicos.js): así no se puede anunciar un precio y cobrar
-// otro, que es justo lo que pasaba.
-const PROMO_TENIS = filasPromoTenis();
 
 export default function Inicio() {
   return (
@@ -127,32 +121,9 @@ export default function Inicio() {
       <section className={styles.promos}>
         <h2 className={styles.stepsTitle}>Promociones activas</h2>
         <div className={styles.promosGrid}>
-          <div className={styles.promoCard}>
-            <span className={styles.promoBadge}>Promo</span>
-            <h3 className={styles.promoTitle}>Lavado de tenis</h3>
-            <p className={styles.promoDesc}>
-              Entre más pares laves en una misma recolección, menos pagas de transporte.
-            </p>
-            <table className={styles.promoTable}>
-              <thead>
-                <tr>
-                  <th># de pares</th>
-                  <th>Precio</th>
-                  <th>Transporte*</th>
-                </tr>
-              </thead>
-              <tbody>
-                {PROMO_TENIS.map((row) => (
-                  <tr key={row.pares}>
-                    <td>{row.pares}</td>
-                    <td>{row.precio}</td>
-                    <td>{row.transporte}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className={styles.promoFootnote}>*Aplica para transporte en zona A, B y C.</p>
-          </div>
+          {/* Hasta el 31-dic-2026 aquí estaba la promo de tenis por volumen
+              (1 par $150 … 6 o más a $100, con transporte rebajado en A, B y
+              C). Se acabó con los precios 2027: el par cuesta $200. */}
           <div className={styles.promoCard}>
             <span className={styles.promoBadge}>Promo</span>
             <h3 className={styles.promoTitle}>Edredones y cubrecolchones</h3>

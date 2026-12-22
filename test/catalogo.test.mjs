@@ -16,9 +16,10 @@ import {
 
 // ── La tabla ──────────────────────────────────────────────────────────────
 t('hay catálogo', CATALOGO.length >= 30);
+// Lo único sin precio es lo que va "por cotización", y eso tiene que decirlo.
 t('todo tiene nombre, categoría, precio y unidad',
-  CATALOGO.every((i) => i.nombre && i.categoria && Number.isFinite(i.precio) && i.unidad));
-t('ningún precio es cero o negativo', CATALOGO.every((i) => i.precio > 0));
+  CATALOGO.every((i) => i.nombre && i.categoria && i.unidad && (i.cotizacion ? i.precio === null : Number.isFinite(i.precio))));
+t('ningún precio es cero o negativo', CATALOGO.every((i) => i.cotizacion || i.precio > 0));
 t('no hay nombres repetidos',
   new Set(CATALOGO.map((i) => i.nombre)).size === CATALOGO.length);
 t('las categorías con nota existen en el catálogo',
@@ -34,9 +35,9 @@ t('los miles llevan coma', precioTexto({ precio: 1500, desde: true }) === 'Desde
 // ── Lo que dibuja la página ───────────────────────────────────────────────
 {
   const cats = porCategoria();
-  t('cuatro categorías', cats.length === 4);
+  t('cinco categorías: las bolsas tienen la suya desde 2027', cats.length === 5);
   t('en el orden de la página',
-    cats.map((c) => c.nombre).join('|') === 'Lavandería|Tintorería|Otros servicios|Limpieza en tu hogar');
+    cats.map((c) => c.nombre).join('|') === 'Lavandería|Tintorería|Otros servicios|Bolsas|Limpieza en tu hogar');
   t('ningún artículo se queda fuera',
     cats.reduce((s, c) => s + c.items.length, 0) === CATALOGO.length);
   t('las notas de categoría llegan', cats[0].nota.includes('4 días'));
@@ -61,11 +62,11 @@ t('"tenis" es tenis', buscar('tenis') === 'Tenis');
 t('y "unos sneakers" también', buscar('unos sneakers') === 'Tenis');
 
 // Lo específico le gana a lo general: "lavado en seco" es otro servicio, más
-// caro, y confundirlo con el lavado normal de tenis cotiza $250 como $150.
+// caro, y confundirlo con el lavado normal de tenis cotiza $300 como $200.
 t('"lavado en seco de mis sneakers" NO es el lavado normal',
   buscar('lavado en seco de mis sneakers') === 'Sneakers — lavado en seco');
 t('"lavado a mano" es lavado a mano', buscar('lavado a mano') === 'Lavado a mano');
-t('"bolsa de mano" es la de tintorería', buscar('una bolsa de mano') === 'Bolsas');
+t('"bolsa de mano" cae en las bolsas por nivel', CATALOGO.find((i) => i.nombre === buscar('una bolsa de mano')).categoria === 'Bolsas');
 
 // ── Lo que NO encuentra: igual de importante ──────────────────────────────
 t('un elefante no está en el catálogo', buscar('un elefante') === null);
@@ -73,12 +74,23 @@ t('ni una palabra suelta sin sentido', buscar('xyz') === null);
 t('el vacío no encuentra nada', buscar('') === null && buscar(null) === null);
 t('ni las puras palabras cortas', buscar('de la el') === null);
 
-// ── Los tenis son especiales ──────────────────────────────────────────────
+// ── Precios 2027 (desde el 31-dic-2026) ───────────────────────────────────
 {
-  const tenis = CATALOGO.find((i) => i.nombre === 'Tenis');
-  t('los tenis están marcados como escalonados', tenis.escalonado === true);
-  t('y su detalle sale de precios-publicos, no tecleado',
-    tenis.detalle.includes('$390') && tenis.detalle.includes('$150'));
+  const precio = (n) => CATALOGO.find((i) => i.nombre === n)?.precio;
+  t('tenis $200 el par', precio('Tenis') === 200);
+  t('ya sin promoción por volumen', !CATALOGO.some((i) => i.escalonado));
+  t('sneakers en seco $300', precio('Sneakers — lavado en seco') === 300);
+  t('gorras $110', precio('Gorras') === 110);
+  t('suelas amarillas $200', precio('Suelas amarillas') === 200);
+  const bolsas = CATALOGO.filter((i) => i.categoria === 'Bolsas');
+  t('las bolsas son cinco niveles, en orden',
+    bolsas.map((b) => b.nombre).join('|') === 'Essential|Select|Premium|Luxury|Haute Couture');
+  t('a $300, $500, $800 y $1,200',
+    bolsas.slice(0, 4).map((b) => b.precio).join('|') === '300|500|800|1200');
+  t('Haute Couture es por cotización', bolsas[4].cotizacion === true && bolsas[4].precio === null
+    && precioTexto(bolsas[4]) === 'Por cotización');
+  t('y ya no quedan bolsas sueltas en otras categorías',
+    !CATALOGO.some((i) => i.categoria !== 'Bolsas' && /^bolsa/i.test(i.nombre)));
 }
 
 // Un "desde" no se puede cotizar como cerrado: hay que verlo antes.

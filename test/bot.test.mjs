@@ -61,15 +61,15 @@ t('el modelo es Haiku 5.5, como dice el plan', MODELO === 'claude-haiku-5-5');
 // lo podían leer. Estas pruebas son las que impiden que vuelva a pasar.
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 3 }], zona: null }, {});
-  t('cotiza tres pares de tenis', r.subtotal === 390);
-  t('y es exactamente lo que cobra la caja', r.subtotal === totalTenis(3));
-  t('con el detalle de los escalones', r.lineas[0].detalle.includes('$390'));
+  t('cotiza tres pares de tenis a $200 cada uno', r.subtotal === 600);
+  t('y es exactamente lo que anuncia el sitio', r.subtotal === totalTenis(3));
+  t('por par', r.lineas[0].precio_unitario === 200 && r.lineas[0].unidad === 'par');
   t('sin zona NO hay total, porque faltaría el transporte', r.total === null);
   t('y se dice por qué', r.nota_transporte.includes('zona'));
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'unos sneakers', cantidad: 6 }], zona: null }, {});
-  t('entiende "sneakers" como tenis', r.subtotal === 600);
+  t('entiende "sneakers" como tenis, sin descuento de seis pares', r.subtotal === 1200);
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'ropa', cantidad: 5 }], zona: null }, {});
@@ -86,7 +86,7 @@ t('el modelo es Haiku 5.5, como dice el plan', MODELO === 'claude-haiku-5-5');
   const r = await correrHerramienta('cotizar', { articulos: [
     { concepto: 'tenis', cantidad: 2 }, { concepto: 'saco', cantidad: 1 },
   ], zona: null }, {});
-  t('mezcla tenis con tintorería', r.subtotal === 280 + 140);
+  t('mezcla tenis con tintorería', r.subtotal === 400 + 140);
   t('sin que nada quede sin precio', r.sin_precio.length === 0);
 }
 {
@@ -100,6 +100,13 @@ t('el modelo es Haiku 5.5, como dice el plan', MODELO === 'claude-haiku-5-5');
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 2.5 }], zona: null }, {});
   t('medio par de tenis no se cotiza', r.subtotal === null);
   t('y se explica por qué', r.sin_precio[0].includes('pares enteros'));
+}
+{
+  // Las bolsas van por nivel y el nivel se decide viéndola: el bot no escoge.
+  const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'una bolsa de mano', cantidad: 1 }], zona: null }, {});
+  t('una bolsa no se cotiza a un precio cerrado', r.subtotal === null);
+  t('se dan los cinco niveles', ['Essential $300', 'Select $500', 'Premium $800', 'Luxury $1,200', 'Haute Couture por cotización'].every((x) => r.sin_precio[0].includes(x)), r.sin_precio[0]);
+  t('y se explica que se define viéndola', r.sin_precio[0].includes('viéndola'));
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'camisa', cantidad: 0 }], zona: null }, {});
@@ -131,25 +138,19 @@ t('el modelo es Haiku 5.5, como dice el plan', MODELO === 'claude-haiku-5-5');
   t('diciendo desde cuánto sería gratis', r.nota_transporte.includes('$600'));
 }
 {
-  // La promo de tenis se lleva el transporte en A, B y C: es lo que anuncia
-  // la portada, y cotizar otra cosa sería contradecir al propio sitio.
-  const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 2 }], zona: 'A' }, {});
-  t('dos pares de tenis pagan el transporte de la promo', r.transporte.costo === 20);
-  t('y se dice que es por la promo', r.transporte.por === 'promo de tenis');
-  t('el total los incluye', r.total === 300);
+  // Desde 2027 no hay promo de tenis: el transporte sigue la regla de la
+  // zona como cualquier pedido, también en A, B y C.
+  const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 1 }], zona: 'A' }, {});
+  t('un par en A paga el transporte de la zona', r.transporte.por === 'zona' && r.transporte.costo === 100);
+  t('el total lo incluye', r.total === 300);
 }
 {
-  const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 3 }], zona: 'B' }, {});
-  t('con tres pares el transporte va gratis', r.transporte.costo === 0 && r.total === 390);
+  const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 2 }], zona: 'B' }, {});
+  t('dos pares ($400) ya pasan el mínimo de B', r.transporte.gratis === true && r.total === 400);
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 2 }], zona: 'E' }, {});
-  t('fuera de A, B y C manda la regla de la zona', r.transporte.por === 'zona');
-  t('y ahí dos pares sí pagan el transporte de la zona', r.transporte.costo === 250);
-}
-{
-  const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 1 }, { concepto: 'ropa', cantidad: 1 }], zona: 'A' }, {});
-  t('mezclado ya no es promo de tenis', r.transporte.por === 'zona');
+  t('en E dos pares pagan el transporte de la zona', r.transporte.por === 'zona' && r.transporte.costo === 250);
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'ropa', cantidad: 1 }], zona: 'Z' }, {});
@@ -160,7 +161,7 @@ t('el modelo es Haiku 5.5, como dice el plan', MODELO === 'claude-haiku-5-5');
 // ── consultar_catalogo ────────────────────────────────────────────────────
 {
   const r = await correrHerramienta('consultar_catalogo', { categoria: null }, {});
-  t('sin categoría devuelve todas', r.categorias.length === 4);
+  t('sin categoría devuelve todas', r.categorias.length === 5);
   t('con sus servicios y precios ya escritos',
     r.categorias[0].servicios[0].precio.startsWith('$'));
 }
@@ -648,17 +649,17 @@ const usa = (nombre, input) => ({
   t('y razonamiento bajo, como pide el plan', cli.vistos[0].output_config.effort === 'low');
   t('con las ocho herramientas disponibles', cli.vistos[0].tools.length === 8);
   t('el prompt prohíbe inventar precios', cli.vistos[0].system.includes('Nunca inventes un precio'));
-  t('y trae los escalones de tenis armados del módulo', cli.vistos[0].system.includes('$390'));
+  t('y avisa que la promo de tenis ya terminó', cli.vistos[0].system.includes('terminó el 31 de diciembre de 2026'));
   t('contabiliza el uso', r.uso.entrada === 100 && r.uso.salida === 20);
 }
 {
-  const cli = clienteFalso([usa('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 3 }], zona: 'A' }), texto('Tres pares te salen en $390.')]);
+  const cli = clienteFalso([usa('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 3 }], zona: 'A' }), texto('Tres pares te salen en $600.')]);
   const r = await responder({ cliente: cli, mensaje: '¿cuánto por 3 pares de tenis?', deps: {} });
-  t('corre la herramienta y contesta', r.texto.includes('390'));
+  t('corre la herramienta y contesta', r.texto.includes('600'));
   t('deja registro de qué herramienta usó', r.herramientas[0].nombre === 'cotizar');
   t('con lo que preguntó', r.herramientas[0].entrada.articulos[0].cantidad === 3);
   t('y lo que la herramienta contestó: así se audita de dónde salió el precio',
-    r.herramientas[0].salida.subtotal === 390);
+    r.herramientas[0].salida.subtotal === 600);
   t('el resultado vuelve al modelo como tool_result', (() => {
     const ultimo = cli.vistos[1].messages.at(-1);
     return ultimo.role === 'user' && ultimo.content[0].type === 'tool_result';

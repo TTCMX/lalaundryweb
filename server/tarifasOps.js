@@ -1,5 +1,5 @@
 // Lee de la base de OPERACIONES las filas que necesitan las tarifas de
-// /agendar (SKUs de tenis y transporte, descuentos de tenis) y las arma con
+// /agendar (SKUs de tenis y de transporte) y las arma con
 // server/tarifas.js. Mismo acceso que los horarios bloqueados: la llave
 // `anon` de esa base (OPS_SUPABASE_URL / OPS_SUPABASE_ANON_KEY), que para
 // estas tablas solo deja ver precios que de todos modos son públicos.
@@ -36,11 +36,8 @@ export async function leerTarifas({ fetchImpl = fetch, ahora = Date.now() } = {}
   const llave = process.env.OPS_SUPABASE_ANON_KEY;
   if (!url || !llave) return { ...tarifasDelCodigo(), avisos: ['Sin OPS_SUPABASE_URL / OPS_SUPABASE_ANON_KEY: tarifas del código.'] };
   try {
-    const [skus, descuentos] = await Promise.all([
-      pedir(url, llave, 'skus', { select: 'sku,precio,activo', or: '(sku.ilike.*tenis*normal*,sku.ilike.*transporte*zona*)' }, fetchImpl),
-      pedir(url, llave, 'descuentos', { select: 'label,tipo,valor,skus,activo', label: 'ilike.*par*' }, fetchImpl),
-    ]);
-    const tarifas = tarifasDeTablas({ skus, descuentos });
+    const skus = await pedir(url, llave, 'skus', { select: 'sku,precio,activo', or: '(sku.ilike.*tenis*normal*,sku.ilike.*transporte*zona*)' }, fetchImpl);
+    const tarifas = tarifasDeTablas({ skus });
     if (tarifas.avisos.length) console.error('[tarifas]', tarifas.avisos.join(' | '));
     guardadas = { cuando: ahora, tarifas };
     return tarifas;

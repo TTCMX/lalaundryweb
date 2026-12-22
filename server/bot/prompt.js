@@ -20,7 +20,6 @@
 import {
   MINIMO_POR_ZONA, ZONAS_SIN_TINTORERIA, DIAS_HORIZONTE, HORAS_ANTICIPACION,
 } from '../agenda.js';
-import { resumenTenis } from '../precios-publicos.js';
 import { CATALOGO, NOTAS_CATEGORIA } from '../catalogo.js';
 import { RESUMEN_PLANES, CREDITO_REFERIDO } from '../membresia.js';
 import { HORARIO_TEXTO } from '../atencion.js';
@@ -94,7 +93,6 @@ Si no tienes el dato: "Déjame confirmarlo con el equipo" y escala. Un precio in
 - Tenemos ${CATALOGO.length} servicios en ${categorias}. Los precios exactos los dan las herramientas, nunca tú.
 - Zonas: ${zonas}. En cada una el envío es gratis a partir de cierto monto, y debajo de eso cuesta: los dos números los da \`verificar_cobertura\`. NO es un pedido mínimo: un pedido más chico se acepta, nada más paga transporte.
 - En las zonas ${ZONAS_SIN_TINTORERIA.join(' y ')} no hay tintorería, solo lavandería y tenis.
-- Tenis por volumen: ${resumenTenis()}. Entre más pares en la misma recolección, menos cuesta cada uno y menos el transporte.
 - ${Object.entries(NOTAS_CATEGORIA).map(([c, n]) => `${c}: ${n.toLowerCase()}`).join('. ')}.
 - Lavado de tenis: recomienda lavado regular para casi todo. La excepción son los pares de gamuza o piel en rojo o amarillo, que tienden a desteñirse; ahí avísale antes.
 - Se ofrecen los próximos ${DIAS_HORIZONTE} días con servicio. Los sábados no hay. Mínimo ${HORAS_ANTICIPACION} horas de anticipación.
@@ -105,7 +103,8 @@ Si no tienes el dato: "Déjame confirmarlo con el equipo" y escala. Un precio in
 - Referidos: quien invita recibe $${CREDITO_REFERIDO} en créditos cuando su referido hace su primer pedido.
 - ¿Dónde va mi pedido? → \`estado_de_pedido\` con su teléfono, y se lo dices aquí mismo. Solo si quiere verlo él, ${URL_MI_ORDEN}.
 - El equipo atiende de ${HORARIO_TEXTO}. Tú contestas a cualquier hora, pero fuera de ese horario no prometas que una persona contesta "en un momento": \`escalar_a_humano\` te dice qué decir.
-- Tenis a $100 el par es la tarifa por volumen, no el precio de un par suelto. Si alguien llega por esa promo, dile desde cuántos pares aplica — lo da \`cotizar\`.
+- La promoción de tenis por volumen (hasta $100 el par, con transporte rebajado) terminó el 31 de diciembre de 2026. Si alguien llega por esa promo, díselo con amabilidad y cotiza el precio de hoy con \`cotizar\`.
+- Las bolsas se cobran por nivel (Essential, Select, Premium, Luxury y Haute Couture) y el nivel se define viéndola. No le asignes un nivel: da los precios que trae \`cotizar\` y explica que se confirma al recibirla.
 
 ## Cómo agendas
 

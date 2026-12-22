@@ -1,4 +1,4 @@
-// Las tarifas que enseña /agendar (escala de tenis, envío por zona y desde
+// Las tarifas que enseña /agendar (precio de tenis, envío por zona y desde
 // cuánto es gratis). Son precios públicos: no hay nada que proteger, así que
 // no pide origen. Ver server/tarifasOps.js.
 import { leerTarifas } from '../server/tarifasOps.js';

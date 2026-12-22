@@ -1,4 +1,4 @@
-// La tarjeta "Precios" de /agendar: escala de tenis, tiempo de entrega, envío
+// La tarjeta "Precios" de /agendar: precio de tenis, tiempo de entrega, envío
 // gratis por zona y cómo se paga. Se ve en todos los pasos —a la derecha en
 // computadora, arriba y plegable en el celular— para que nadie tenga que
 // salir del formulario a buscar cuánto le va a costar.
@@ -14,13 +14,13 @@ export default function TarjetaPrecios({ tarifas, zona }) {
   // En el celular arranca plegada: el formulario es lo primero. En
   // computadora el CSS la deja siempre abierta.
   const [abierta, setAbierta] = useState(false);
-  const { escalones, desde6 } = tarifas.tenis;
+  const { porPar } = tarifas.tenis;
 
   return (
     <aside className={`${styles.tarjeta} ${abierta ? styles.abierta : ''}`} aria-label="Precios">
       <button type="button" className={styles.encabezado} onClick={() => setAbierta((a) => !a)} aria-expanded={abierta}>
         <span className={styles.titulo}>Precios</span>
-        <span className={styles.resumenCorto}>Tenis desde {pesos(desde6)} el par</span>
+        <span className={styles.resumenCorto}>Tenis {pesos(porPar)} el par</span>
         <span className={styles.flecha} aria-hidden="true">▾</span>
       </button>
 
@@ -29,15 +29,9 @@ export default function TarjetaPrecios({ tarifas, zona }) {
           <div className={styles.rotulo}>Lavado de tenis</div>
           <table className={styles.tabla}>
             <tbody>
-              {escalones.map((e) => (
-                <tr key={e.pares}>
-                  <td>{e.pares} {e.pares === 1 ? 'par' : 'pares'}</td>
-                  <td>{pesos(e.total)}</td>
-                </tr>
-              ))}
               <tr>
-                <td>{escalones.length + 1} o más</td>
-                <td>{pesos(desde6)} c/u</td>
+                <td>Por par</td>
+                <td>{pesos(porPar)}</td>
               </tr>
             </tbody>
           </table>

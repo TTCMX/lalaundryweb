@@ -17,16 +17,13 @@ process.env.OPS_SUPABASE_ANON_KEY = 'anon';
 const pedidas = [];
 const fetchBien = async (url) => {
   pedidas.push(url);
-  const body = url.includes('/skus?')
-    ? [{ sku: 'Tenis Normal', precio: 150, activo: true }, { sku: 'Transporte Zona C', precio: 100, activo: true }]
-    : [2, 3, 4, 5].map((n) => ({ label: `${n} pares promo`, tipo: 'pct', valor: [6.67, 13.33, 20, 26.67][n - 2], activo: true }))
-      .concat([{ label: '+6 pares', tipo: 'pct', valor: 33.33, activo: true }]);
+  const body = [{ sku: 'Tenis Normal', precio: 200, activo: true }, { sku: 'Transporte Zona C', precio: 100, activo: true }];
   return { ok: true, json: async () => body };
 };
 _olvidarTarifas();
 const tt = await leerTarifas({ fetchImpl: fetchBien, ahora: 1000 });
-t('lee de las tablas', tt.fuente === 'tablas' && totalTenisCon(tt, 3) === 390 && tt.transporte.C === 100);
-t('pide skus y descuentos', pedidas.some((u) => u.includes('/rest/v1/skus?')) && pedidas.some((u) => u.includes('/rest/v1/descuentos?')));
+t('lee de las tablas', tt.fuente === 'tablas' && totalTenisCon(tt, 3) === 600 && tt.transporte.C === 100);
+t('pide los skus, y ya no los descuentos de la promo', pedidas.some((u) => u.includes('/rest/v1/skus?')) && !pedidas.some((u) => u.includes('/rest/v1/descuentos?')));
 const antes = pedidas.length;
 await leerTarifas({ fetchImpl: fetchBien, ahora: 1000 + 60_000 });
 t('las guarda 10 minutos', pedidas.length === antes);
@@ -35,7 +32,7 @@ t('y después las vuelve a pedir', pedidas.length > antes);
 
 _olvidarTarifas();
 const caida = await leerTarifas({ fetchImpl: async () => ({ ok: false, status: 503, text: async () => '' }) });
-t('si la base falla, tarifas del código sin lanzar', caida.fuente === 'codigo' && totalTenisCon(caida, 2) === 280);
+t('si la base falla, tarifas del código sin lanzar', caida.fuente === 'codigo' && totalTenisCon(caida, 2) === 400);
 _olvidarTarifas();
 const truena = await leerTarifas({ fetchImpl: async () => { throw new Error('sin red'); } });
 t('si la red truena, tampoco lanza', truena.fuente === 'codigo');

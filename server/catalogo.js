@@ -18,17 +18,17 @@
 //
 // Los campos que no son el precio:
 //
+//   `cotizacion`  no tiene precio de lista (`precio: null`): se cotiza
+//                 viendo la prenda. Se escribe "Por cotización".
 //   `desde`       no tiene precio cerrado. Importa decirlo: "una sala desde
 //                 $900" es una respuesta útil; "una sala $900" es una promesa
 //                 que no se puede cumplir sin ver el mueble.
 //   `recargo`     se suma a otra prenda, no se cobra solo.
-//   `escalonado`  el precio baja por volumen y sale de precios-publicos.js,
-//                 no de `precio` (que es el de una pieza, para la lista).
 //   `sinonimos`   cómo lo escribe la gente, no cómo lo llamamos nosotros:
 //                 "mis tennis", "una colcha", "lavar al kilo".
 //   `nota`        contexto para el bot. No se muestra en la página.
 
-import { resumenTenis, pesos } from './precios-publicos.js';
+import { TENIS_PAR, pesos } from './precios-publicos.js';
 
 export const CATALOGO = [
   // Lavandería
@@ -37,11 +37,11 @@ export const CATALOGO = [
   { nombre: 'Edredón', categoria: 'Lavandería', precio: 200, unidad: 'pieza',
     detalle: 'Cualquier tamaño, mismo precio',
     sinonimos: ['edredon', 'colcha', 'cobija', 'cobertor'] },
-  { nombre: 'Tenis', categoria: 'Lavandería', precio: 150, unidad: 'par', escalonado: true,
-    detalle: `Por par. ${resumenTenis()}`,
-    nota: 'El precio por par baja entre más pares vengan en la misma recolección.',
+  { nombre: 'Tenis', categoria: 'Lavandería', precio: TENIS_PAR, unidad: 'par',
+    detalle: 'Por par',
+    nota: 'Mismo precio por par sin importar cuántos vengan: desde el 31 de diciembre de 2026 ya no hay promoción por volumen.',
     sinonimos: ['tenis', 'sneakers', 'zapatillas', 'zapato deportivo', 'calzado deportivo'] },
-  { nombre: 'Gorras', categoria: 'Lavandería', precio: 80, unidad: 'pieza',
+  { nombre: 'Gorras', categoria: 'Lavandería', precio: 110, unidad: 'pieza',
     detalle: 'Gamuza y ante +$20', sinonimos: ['gorra', 'cachucha'] },
   { nombre: 'Almohada', categoria: 'Lavandería', precio: 200, unidad: 'pieza',
     detalle: 'Cualquier tamaño, mismo precio', sinonimos: ['almohadas', 'cojin'] },
@@ -50,14 +50,11 @@ export const CATALOGO = [
   { nombre: 'Cubrecolchón', categoria: 'Lavandería', precio: 350, unidad: 'pieza',
     detalle: 'Cualquier tamaño, mismo precio',
     sinonimos: ['cubrecolchon', 'protector de colchon'] },
-  { nombre: 'Sneakers — lavado en seco', categoria: 'Lavandería', precio: 250, unidad: 'par',
-    nota: 'Es distinto del lavado normal de tenis, que es más barato y por volumen.',
+  { nombre: 'Sneakers — lavado en seco', categoria: 'Lavandería', precio: 300, unidad: 'par',
+    nota: 'Es distinto del lavado normal de tenis, que es más barato.',
     sinonimos: ['lavado en seco de tenis', 'sneakers en seco', 'tenis en seco'] },
   { nombre: 'Botas — lavado en seco', categoria: 'Lavandería', precio: 300, unidad: 'par',
     sinonimos: ['botas', 'bota'] },
-  { nombre: 'Bolsas — mantenimiento', categoria: 'Lavandería', precio: 300, unidad: 'pieza', desde: true,
-    nota: 'Depende del estado y del material; hay que verla.',
-    sinonimos: ['mantenimiento de bolsa'] },
 
   // Tintorería
   { nombre: 'Saco', categoria: 'Tintorería', precio: 140, unidad: 'pieza', sinonimos: ['sacos', 'blazer'] },
@@ -69,7 +66,6 @@ export const CATALOGO = [
   { nombre: 'Abrigo', categoria: 'Tintorería', precio: 230, unidad: 'pieza', sinonimos: ['abrigos'] },
   { nombre: 'Gabardina', categoria: 'Tintorería', precio: 250, unidad: 'pieza', sinonimos: ['gabardinas', 'trench'] },
   { nombre: 'Corbata', categoria: 'Tintorería', precio: 110, unidad: 'pieza', sinonimos: ['corbatas'] },
-  { nombre: 'Bolsas', categoria: 'Tintorería', precio: 140, unidad: 'pieza', sinonimos: ['bolsa de mano'] },
   { nombre: 'Chamarra de piel', categoria: 'Tintorería', precio: 900, unidad: 'pieza',
     sinonimos: ['chamarra', 'chaqueta de piel', 'cuero'] },
   { nombre: 'Seda o lino', categoria: 'Tintorería', precio: 40, unidad: 'pieza', recargo: true,
@@ -87,17 +83,29 @@ export const CATALOGO = [
     detalle: 'Por m²', sinonimos: ['mantel', 'manteles'] },
   { nombre: 'Transporte sencillo', categoria: 'Otros servicios', precio: 70, unidad: 'viaje',
     sinonimos: ['envio', 'transporte'] },
-  { nombre: 'Suelas amarillas', categoria: 'Otros servicios', precio: 150, unidad: 'par',
+  { nombre: 'Suelas amarillas', categoria: 'Otros servicios', precio: 200, unidad: 'par',
     nota: 'Para suelas que ya se pusieron amarillas.', sinonimos: ['suela amarilla', 'blanquear suelas'] },
   { nombre: 'Lavado a mano', categoria: 'Otros servicios', precio: 70, unidad: 'prenda',
     detalle: 'Por prenda', sinonimos: ['a mano'] },
-  { nombre: 'Bolsa', categoria: 'Otros servicios', precio: 140, unidad: 'pieza', desde: true, sinonimos: [] },
   { nombre: 'Teñido', categoria: 'Otros servicios', precio: 300, unidad: 'prenda', desde: true,
     sinonimos: ['tenir', 'tinte'] },
   { nombre: 'Vestido de novia', categoria: 'Otros servicios', precio: 1500, unidad: 'pieza', desde: true,
     sinonimos: ['novia', 'vestido de boda'] },
   { nombre: 'Lavado enzimático', categoria: 'Otros servicios', precio: 100, unidad: 'prenda', desde: true,
     sinonimos: ['enzimatico'] },
+
+  // Bolsas (desde el 31-dic-2026). Reemplazan a las tres entradas que había
+  // —mantenimiento en Lavandería, bolsa de mano en Tintorería y "Bolsa desde
+  // $140" en Otros servicios— con un nivel por tipo de bolsa. El nivel se
+  // decide viéndola, así que el bot no puede escogerlo: da la tabla.
+  { nombre: 'Essential', categoria: 'Bolsas', precio: 300, unidad: 'pieza',
+    nota: 'El nivel (Essential, Select, Premium, Luxury, Haute Couture) se define viendo la bolsa: depende de marca, material y estado. No lo adivines; da los cinco niveles.',
+    sinonimos: ['bolsa', 'bolsas', 'bolsa de mano', 'mantenimiento de bolsa', 'limpieza de bolsa', 'bolso', 'cartera'] },
+  { nombre: 'Select', categoria: 'Bolsas', precio: 500, unidad: 'pieza', sinonimos: [] },
+  { nombre: 'Premium', categoria: 'Bolsas', precio: 800, unidad: 'pieza', sinonimos: [] },
+  { nombre: 'Luxury', categoria: 'Bolsas', precio: 1200, unidad: 'pieza', sinonimos: [] },
+  { nombre: 'Haute Couture', categoria: 'Bolsas', precio: null, unidad: 'pieza', cotizacion: true,
+    nota: 'No tiene precio de lista: se cotiza viendo la bolsa.', sinonimos: [] },
 
   // Limpieza en tu hogar
   { nombre: 'Salas', categoria: 'Limpieza en tu hogar', precio: 900, unidad: 'sala', desde: true,
@@ -111,6 +119,7 @@ export const CATALOGO = [
 export const NOTAS_CATEGORIA = {
   'Lavandería': 'Recolección y entrega en 4 días (72 h VIP)',
   'Tintorería': 'No disponible en zonas F y G',
+  'Bolsas': 'El nivel se define al ver tu bolsa: marca, material y estado',
   'Limpieza en tu hogar': 'Se realiza en tu domicilio, sin recolección',
 };
 
@@ -119,6 +128,7 @@ export const NOTAS_CATEGORIA = {
 // cliente entiende, no solo cómo se ve.
 export function precioTexto(item) {
   if (!item) return '';
+  if (item.cotizacion) return 'Por cotización';
   if (item.recargo) return `+${pesos(item.precio)}`;
   if (item.desde) return `Desde ${pesos(item.precio)}`;
   return pesos(item.precio);

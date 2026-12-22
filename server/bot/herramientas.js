@@ -18,7 +18,7 @@ import {
   transporteDeZona, esTransportePropio, MENSAJE_SIN_TINTORERIA,
 } from '../agenda.js';
 import { CATALOGO, NOTAS_CATEGORIA, buscarEnCatalogo, precioTexto, porCategoria } from '../catalogo.js';
-import { totalTenis, transporteTenis, resumenTenis, pesos } from '../precios-publicos.js';
+import { pesos } from '../precios-publicos.js';
 import { normalizePhone } from '../phone.js';
 import { correoValido, limpiarCorreo } from '../correo.js';
 import { formasDePago, avisoPago } from '../pago.js';
@@ -29,11 +29,15 @@ import { leerBloqueos, ventanaBloqueada } from '../bloqueos.js';
 
 export const URL_MI_ORDEN = 'https://app.lalaundry.mx/miorden';
 
-// Las zonas donde la promo de tenis se lleva el transporte. Es la letra chica
-// de la promo que anuncia la portada ("*Aplica para transporte en zona A, B y
-// C"), y manda sobre la regla normal de transporte por zona cuando el pedido
-// es solo de tenis.
-const ZONAS_PROMO_TENIS = ['A', 'B', 'C'];
+// (Hasta el 31-dic-2026 aquí vivía ZONAS_PROMO_TENIS: la promo de tenis por
+// volumen rebajaba el transporte en A, B y C. Se acabó con los precios 2027 y
+// los tenis pagan transporte como cualquier pedido.)
+
+// Las bolsas se cobran por nivel y el nivel se decide viéndola: el bot no lo
+// puede escoger, así que en vez de cotizar una da la tabla completa.
+const nivelesDeBolsa = () => CATALOGO.filter((i) => i.categoria === 'Bolsas')
+  .map((i) => `${i.nombre} ${i.cotizacion ? 'por cotización' : precioTexto(i)}`)
+  .join(', ');
 
 // ─── Definiciones para el modelo ──────────────────────────────────────────
 //
@@ -278,24 +282,14 @@ async function consultar_catalogo({ categoria }) {
         ...(it.nota ? { aclaracion: it.nota } : {}),
       })),
     })),
-    nota: 'Los precios que no dicen "Desde" son cerrados. Los que dicen "Desde" hay que verlos antes de dar un total.',
+    nota: 'Los precios que no dicen "Desde" son cerrados. Los que dicen "Desde" hay que verlos antes de dar un total. "Por cotización" no tiene precio de lista. Las bolsas se cobran por nivel y el nivel se define viéndola.',
   };
 }
 
-// Una línea de la cotización a partir de un artículo del catálogo.
+// Una línea de la cotización a partir de un artículo del catálogo. (Los
+// tenis tenían aquí su propio cálculo por escalones; desde 2027 cuestan lo
+// mismo por par y se cotizan como todo lo demás.)
 function linea(item, cantidad) {
-  // Los tenis no se cobran por pieza sino por escalones: entre más pares en
-  // la misma recolección, menos cuesta cada par. El precio de la lista ($150)
-  // es el de un par suelto, así que multiplicarlo sería cobrar de más.
-  if (item.escalonado) {
-    const total = totalTenis(cantidad);
-    if (total === null) return null;
-    return {
-      concepto: item.nombre, cantidad, unidad: item.unidad, total,
-      detalle: resumenTenis(),
-    };
-  }
-
   const total = item.precio * cantidad;
   return {
     concepto: item.nombre,
@@ -330,8 +324,12 @@ async function cotizar({ articulos, zona }) {
       sinPrecio.push(`${concepto}: falta saber cuántos.`);
       continue;
     }
-    if (item.escalonado && !Number.isInteger(cantidad)) {
-      sinPrecio.push(`${concepto}: los tenis se cotizan por pares enteros.`);
+    if (item.unidad === 'par' && !Number.isInteger(cantidad)) {
+      sinPrecio.push(`${concepto}: se cotiza por pares enteros.`);
+      continue;
+    }
+    if (item.categoria === 'Bolsas' || item.cotizacion) {
+      sinPrecio.push(`${concepto}: las bolsas se cobran por nivel y el nivel se define viéndola (marca, material y estado). Niveles: ${nivelesDeBolsa()}.`);
       continue;
     }
 
@@ -369,31 +367,18 @@ async function cotizar({ articulos, zona }) {
     resultado.transporte = null;
     resultado.nota_transporte = `No reconozco la zona "${zona}". Verifica la cobertura primero.`;
   } else {
-    // La promo de tenis se lleva el transporte en A, B y C, y manda sobre la
-    // regla normal cuando el pedido es SOLO de tenis: es lo que anuncia la
-    // portada y sería raro cotizar algo distinto de lo que dice el sitio.
-    const soloTenis = lineas.length > 0 && lineas.every((l) => l.concepto === 'Tenis');
-    const pares = soloTenis ? lineas[0].cantidad : null;
-    if (soloTenis && ZONAS_PROMO_TENIS.includes(z)) {
-      const costo = transporteTenis(pares);
-      resultado.transporte = { zona: z, costo, gratis: costo === 0, por: 'promo de tenis' };
-      resultado.nota_transporte = costo === 0
-        ? `Con ${pares} pares el transporte va gratis por la promo de tenis.`
-        : `Transporte ${pesos(costo)} por la promo de tenis (con más pares baja: ${resumenTenis()}).`;
-    } else {
-      resultado.transporte = { ...t, por: 'zona' };
-      resultado.nota_transporte = t.gratis
-        ? `Transporte gratis: el pedido llega al mínimo de ${pesos(t.minimo)} de la zona ${z}.`
-        : `Transporte ${pesos(t.costo)}. Es gratis a partir de ${pesos(t.minimo)} en la zona ${z}.`;
-      // Cuánto le falta para no pagar transporte. Es el dato que convierte
-      // una objeción de precio en un pedido más grande: en los chats de
-      // WhatsApp se perdieron leads a los que solo se les dijo el mínimo, sin
-      // decirles qué tan cerca estaban.
-      if (!t.gratis) {
-        resultado.falta_para_transporte_gratis = t.minimo - subtotal;
-        resultado.nota_transporte +=
-          ` Le faltan ${pesos(t.minimo - subtotal)} para que salga gratis: díselo, no solo el mínimo.`;
-      }
+    resultado.transporte = { ...t, por: 'zona' };
+    resultado.nota_transporte = t.gratis
+      ? `Transporte gratis: el pedido llega al mínimo de ${pesos(t.minimo)} de la zona ${z}.`
+      : `Transporte ${pesos(t.costo)}. Es gratis a partir de ${pesos(t.minimo)} en la zona ${z}.`;
+    // Cuánto le falta para no pagar transporte. Es el dato que convierte
+    // una objeción de precio en un pedido más grande: en los chats de
+    // WhatsApp se perdieron leads a los que solo se les dijo el mínimo, sin
+    // decirles qué tan cerca estaban.
+    if (!t.gratis) {
+      resultado.falta_para_transporte_gratis = t.minimo - subtotal;
+      resultado.nota_transporte +=
+        ` Le faltan ${pesos(t.minimo - subtotal)} para que salga gratis: díselo, no solo el mínimo.`;
     }
     resultado.total = subtotal + (resultado.transporte?.costo || 0);
   }

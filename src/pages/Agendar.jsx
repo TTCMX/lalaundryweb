@@ -103,7 +103,7 @@ export default function Agendar() {
     let vivo = true;
     fetch('/api/tarifas')
       .then((r) => (r.ok ? r.json() : null))
-      .then((t) => { if (vivo && t?.tenis?.escalones?.length && t.transporte && t.minimos) setTarifas(t); })
+      .then((t) => { if (vivo && t?.tenis?.porPar > 0 && t.transporte && t.minimos) setTarifas(t); })
       .catch(() => {});
     return () => { vivo = false; };
   }, []);
