@@ -78,7 +78,8 @@ t('ni las puras palabras cortas', buscar('de la el') === null);
 {
   const precio = (n) => CATALOGO.find((i) => i.nombre === n)?.precio;
   t('tenis $200 el par', precio('Tenis') === 200);
-  t('ya sin promoción por volumen', !CATALOGO.some((i) => i.escalonado));
+  t('y baja por volumen, con la escala de precios-publicos', CATALOGO.find((i) => i.nombre === 'Tenis').escalonado === true
+    && ['$200', '$380', '$540', '$700', '$850', '$160'].every((p) => CATALOGO.find((i) => i.nombre === 'Tenis').detalle.includes(p)));
   t('sneakers en seco $300', precio('Sneakers — lavado en seco') === 300);
   t('gorras $110', precio('Gorras') === 110);
   t('suelas amarillas $200', precio('Suelas amarillas') === 200);

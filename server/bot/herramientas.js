@@ -18,7 +18,7 @@ import {
   transporteDeZona, esTransportePropio, MENSAJE_SIN_TINTORERIA,
 } from '../agenda.js';
 import { CATALOGO, NOTAS_CATEGORIA, buscarEnCatalogo, precioTexto, porCategoria } from '../catalogo.js';
-import { pesos } from '../precios-publicos.js';
+import { totalTenis, resumenTenis, pesos } from '../precios-publicos.js';
 import { normalizePhone } from '../phone.js';
 import { correoValido, limpiarCorreo } from '../correo.js';
 import { formasDePago, avisoPago } from '../pago.js';
@@ -29,9 +29,9 @@ import { leerBloqueos, ventanaBloqueada } from '../bloqueos.js';
 
 export const URL_MI_ORDEN = 'https://app.lalaundry.mx/miorden';
 
-// (Hasta el 31-dic-2026 aquí vivía ZONAS_PROMO_TENIS: la promo de tenis por
-// volumen rebajaba el transporte en A, B y C. Se acabó con los precios 2027 y
-// los tenis pagan transporte como cualquier pedido.)
+// (Hasta el 31-dic-2026 aquí vivía ZONAS_PROMO_TENIS: los tenis traían su
+// propio transporte rebajado en A, B y C. Con la regla de envío de 2027 pagan
+// envío como cualquier pedido; el precio por volumen sigue.)
 
 // Las bolsas se cobran por nivel y el nivel se decide viéndola: el bot no lo
 // puede escoger, así que en vez de cotizar una da la tabla completa.
@@ -286,10 +286,20 @@ async function consultar_catalogo({ categoria }) {
   };
 }
 
-// Una línea de la cotización a partir de un artículo del catálogo. (Los
-// tenis tenían aquí su propio cálculo por escalones; desde 2027 cuestan lo
-// mismo por par y se cotizan como todo lo demás.)
+// Una línea de la cotización a partir de un artículo del catálogo.
 function linea(item, cantidad) {
+  // Los tenis no se cobran por pieza sino por escalones: entre más pares en
+  // la misma recolección, menos cuesta cada par. El precio de la lista es el
+  // de un par suelto, así que multiplicarlo sería cobrar de más.
+  if (item.escalonado) {
+    const total = totalTenis(cantidad);
+    if (total === null) return null;
+    return {
+      concepto: item.nombre, cantidad, unidad: item.unidad, total,
+      detalle: resumenTenis(),
+    };
+  }
+
   const total = item.precio * cantidad;
   return {
     concepto: item.nombre,

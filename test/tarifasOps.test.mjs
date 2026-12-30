@@ -22,7 +22,7 @@ const fetchBien = async (url) => {
 };
 _olvidarTarifas();
 const tt = await leerTarifas({ fetchImpl: fetchBien, ahora: 1000 });
-t('lee de las tablas', tt.fuente === 'tablas' && totalTenisCon(tt, 3) === 600 && tt.transporte.C === 150);
+t('lee de las tablas', tt.fuente === 'tablas' && totalTenisCon(tt, 3) === 540 && tt.transporte.C === 150);
 t('pide los skus, y ya no los descuentos de la promo', pedidas.some((u) => u.includes('/rest/v1/skus?')) && !pedidas.some((u) => u.includes('/rest/v1/descuentos?')));
 const antes = pedidas.length;
 await leerTarifas({ fetchImpl: fetchBien, ahora: 1000 + 60_000 });
@@ -32,7 +32,7 @@ t('y después las vuelve a pedir', pedidas.length > antes);
 
 _olvidarTarifas();
 const caida = await leerTarifas({ fetchImpl: async () => ({ ok: false, status: 503, text: async () => '' }) });
-t('si la base falla, tarifas del código sin lanzar', caida.fuente === 'codigo' && totalTenisCon(caida, 2) === 400);
+t('si la base falla, tarifas del código sin lanzar', caida.fuente === 'codigo' && totalTenisCon(caida, 2) === 380);
 _olvidarTarifas();
 const truena = await leerTarifas({ fetchImpl: async () => { throw new Error('sin red'); } });
 t('si la red truena, tampoco lanza', truena.fuente === 'codigo');

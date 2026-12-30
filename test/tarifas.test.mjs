@@ -11,8 +11,8 @@ const SKUS = [
 const tt = tarifasDeTablas({ skus: SKUS });
 t('con la caja al día no hay avisos', tt.fuente === 'tablas' && tt.avisos.length === 0, tt.avisos.join(' | '));
 t('1 par $200', totalTenisCon(tt, 1) === 200);
-t('3 pares $600: ya no hay promoción por volumen', totalTenisCon(tt, 3) === 600);
-t('6 pares $1,200', totalTenisCon(tt, 6) === 1200);
+t('3 pares $540: la escala por volumen sigue', totalTenisCon(tt, 3) === 540);
+t('6 pares $960', totalTenisCon(tt, 6) === 960);
 t('0 pares $0', totalTenisCon(tt, 0) === 0);
 t('medio par $0', totalTenisCon(tt, 2.5) === 0);
 t('el envío cuesta $150 en A a E y $250 en F y G', tt.transporte.A === 150 && tt.transporte.E === 150 && tt.transporte.F === 250 && tt.transporte.G === 250);
@@ -22,7 +22,7 @@ t('los mínimos salen de la configuración por zona',
 // Mientras la caja siga cobrando el precio de 2026, se enseña el del sitio
 // y se avisa en los logs.
 const viejo = tarifasDeTablas({ skus: SKUS.map((x) => (x.sku === 'Tenis Normal' ? { ...x, precio: 150 } : x)) });
-t('si la caja cobra otro precio, se enseña el del sitio', totalTenisCon(viejo, 2) === 400);
+t('si la caja cobra otro precio, se enseña el del sitio', totalTenisCon(viejo, 2) === 380);
 t('y se avisa que hay que actualizar el SKU', viejo.avisos.some((a) => /\$150/.test(a) && /\/admin/.test(a)));
 const sinTenis = tarifasDeTablas({ skus: SKUS.slice(1) });
 t('sin SKU de tenis, también el del sitio', totalTenisCon(sinTenis, 1) === 200 && sinTenis.avisos.some((a) => /Tenis Normal/.test(a)));
@@ -41,13 +41,13 @@ const e1 = estimar(tt, { pares: 1, zona: 'A' });
 t('1 par en A: $200 + $150 de envío', e1.subtotal === 200 && e1.envio === 150 && e1.total === 350 && !e1.gratis && e1.faltan === 250);
 t('…y $250 no es "poco"', !faltaPoco(e1));
 const e2 = estimar(tt, { pares: 2, zona: 'a' });
-t('2 pares en A: $400 + $150 (mínimo $450)', e2.envio === 150 && e2.total === 550 && e2.faltan === 50);
+t('2 pares en A: $380 + $150 (mínimo $450)', e2.envio === 150 && e2.total === 530 && e2.faltan === 70);
 t('…y le falta poco para envío gratis', faltaPoco(e2));
 const e3 = estimar(tt, { pares: 3, zona: 'E' });
-t('3 pares en E: $600, envío gratis', e3.gratis && e3.envio === 0 && e3.total === 600);
+t('3 pares en E: $540, envío gratis', e3.gratis && e3.envio === 0 && e3.total === 540);
 const e3f = estimar(tt, { pares: 3, zona: 'F' });
-t('3 pares en F: $600 + $250 (mínimo $900)', e3f.total === 850 && e3f.faltan === 300);
-t('…y $300 no es "poco"', !faltaPoco(e3f));
+t('3 pares en F: $540 + $250 (mínimo $900)', e3f.total === 790 && e3f.faltan === 360);
+t('…y $360 no es "poco"', !faltaPoco(e3f));
 const e0 = estimar(tt, { pares: 0, zona: 'A' });
 t('sin pares no se dice "te faltan"', !faltaPoco(e0));
 t('sin zona no hay envío que calcular', estimar(tt, { pares: 2 }).envio === null);

@@ -1,14 +1,12 @@
-// Las tarifas que se le enseñan al cliente en /agendar: precio de los tenis,
+// Las tarifas que se le enseñan al cliente en /agendar: escala de tenis,
 // costo de envío por zona y desde cuánto el envío es gratis.
 //
 // DE DÓNDE SALE CADA NÚMERO (y por qué):
 //
-//   · Tenis: $200 el par, de precios-publicos.js. Desde el 31-dic-2026 no hay
-//     promoción por volumen. Se compara contra el SKU "Tenis Normal" de la
-//     base de operaciones; si la caja cobra otra cosa, la página enseña el
-//     precio del sitio y lo anota fuerte en los logs. El precio 2027 se
-//     cambió solo en la página (decisión de Jaime) y la caja se pone al día
-//     en /admin: mientras tanto este aviso es el que lo recuerda.
+//   · Tenis: la escala por pares de precios-publicos.js. El precio de un par
+//     se compara contra el SKU "Tenis Normal" de la base de operaciones; si
+//     la caja cobra otra cosa, la página enseña el precio del sitio y lo
+//     anota fuerte en los logs.
 //
 //   · Costo de envío: de COSTO_TRANSPORTE_POR_ZONA en agenda.js, igual que
 //     /cobertura y Burbu. Hasta el 31-dic-2026 salía del SKU "Transporte Zona
@@ -21,7 +19,7 @@
 // Si la base de operaciones no responde, todo sale del código: la página
 // nunca se queda sin precios.
 
-import { TENIS_PAR, pesos } from './precios-publicos.js';
+import { TENIS_ESCALONES, TENIS_DESDE_6, pesos } from './precios-publicos.js';
 import { MINIMO_POR_ZONA, COSTO_TRANSPORTE_POR_ZONA } from './agenda.js';
 
 export const ZONAS = Object.keys(MINIMO_POR_ZONA);
@@ -29,7 +27,7 @@ export const ZONAS = Object.keys(MINIMO_POR_ZONA);
 // Las tarifas como están en el código. Es el respaldo, y lo que se dibuja
 // mientras llega la respuesta de /api/tarifas.
 export const tarifasDelCodigo = () => ({
-  tenis: { porPar: TENIS_PAR },
+  tenis: { escalones: TENIS_ESCALONES.map((e) => ({ pares: e.pares, total: e.total })), desde6: TENIS_DESDE_6 },
   transporte: { ...COSTO_TRANSPORTE_POR_ZONA },
   minimos: { ...MINIMO_POR_ZONA },
   fuente: 'codigo',
@@ -39,8 +37,7 @@ const limpio = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/
 
 // Arma las tarifas con las filas de `skus`. Pura: no lee la red, para poder
 // probarla. Devuelve también `avisos` con lo que no cuadró. (Hasta 2026
-// también leía la tabla `descuentos`: eran los escalones de la promo de
-// tenis, que ya no existe.)
+// también leía la tabla `descuentos`; la escala ahora sale solo del código.)
 export function tarifasDeTablas({ skus = [] } = {}) {
   const base = tarifasDelCodigo();
   const avisos = [];
@@ -54,8 +51,8 @@ export function tarifasDeTablas({ skus = [] } = {}) {
   let tenisDeTabla = false;
   if (!Number.isFinite(precio) || precio <= 0) {
     avisos.push('No está el SKU "Tenis Normal" activo. Se enseña el precio del sitio.');
-  } else if (precio !== TENIS_PAR) {
-    avisos.push(`La caja cobra los tenis a ${pesos(precio)} el par ("Tenis Normal") y el sitio anuncia ${pesos(TENIS_PAR)}. Se enseña el del sitio: hay que actualizar el SKU en /admin.`);
+  } else if (precio !== TENIS_ESCALONES[0].total) {
+    avisos.push(`La caja cobra los tenis a ${pesos(precio)} el par ("Tenis Normal") y el sitio anuncia ${pesos(TENIS_ESCALONES[0].total)}. Se enseña el del sitio: hay que actualizar el SKU en /admin.`);
   } else {
     tenisDeTabla = true;
   }
@@ -97,7 +94,9 @@ export function tarifasDeTablas({ skus = [] } = {}) {
 export function totalTenisCon(tarifas, n) {
   const pares = Number(n);
   if (!Number.isInteger(pares) || pares < 1) return 0;
-  return (tarifas || tarifasDelCodigo()).tenis.porPar * pares;
+  const { escalones, desde6 } = (tarifas || tarifasDelCodigo()).tenis;
+  if (pares > escalones.length) return desde6 * pares;
+  return escalones[pares - 1].total;
 }
 
 // El total estimado de tenis + envío en una zona. `faltan` es cuánto falta

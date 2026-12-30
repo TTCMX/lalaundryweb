@@ -24,11 +24,13 @@
 //                 $900" es una respuesta útil; "una sala $900" es una promesa
 //                 que no se puede cumplir sin ver el mueble.
 //   `recargo`     se suma a otra prenda, no se cobra solo.
+//   `escalonado`  el precio baja por volumen y sale de precios-publicos.js,
+//                 no de `precio` (que es el de una pieza, para la lista).
 //   `sinonimos`   cómo lo escribe la gente, no cómo lo llamamos nosotros:
 //                 "mis tennis", "una colcha", "lavar al kilo".
 //   `nota`        contexto para el bot. No se muestra en la página.
 
-import { TENIS_PAR, pesos } from './precios-publicos.js';
+import { TENIS_ESCALONES, resumenTenis, pesos } from './precios-publicos.js';
 
 export const CATALOGO = [
   // Lavandería
@@ -37,9 +39,9 @@ export const CATALOGO = [
   { nombre: 'Edredón', categoria: 'Lavandería', precio: 200, unidad: 'pieza',
     detalle: 'Cualquier tamaño, mismo precio',
     sinonimos: ['edredon', 'colcha', 'cobija', 'cobertor'] },
-  { nombre: 'Tenis', categoria: 'Lavandería', precio: TENIS_PAR, unidad: 'par',
-    detalle: 'Por par',
-    nota: 'Mismo precio por par sin importar cuántos vengan: desde el 31 de diciembre de 2026 ya no hay promoción por volumen.',
+  { nombre: 'Tenis', categoria: 'Lavandería', precio: TENIS_ESCALONES[0].total, unidad: 'par', escalonado: true,
+    detalle: `Por par. ${resumenTenis()}`,
+    nota: 'El precio por par baja entre más pares vengan en la misma recolección.',
     sinonimos: ['tenis', 'sneakers', 'zapatillas', 'zapato deportivo', 'calzado deportivo'] },
   { nombre: 'Gorras', categoria: 'Lavandería', precio: 110, unidad: 'pieza',
     detalle: 'Gamuza y ante +$20', sinonimos: ['gorra', 'cachucha'] },
@@ -51,7 +53,7 @@ export const CATALOGO = [
     detalle: 'Cualquier tamaño, mismo precio',
     sinonimos: ['cubrecolchon', 'protector de colchon'] },
   { nombre: 'Sneakers — lavado en seco', categoria: 'Lavandería', precio: 300, unidad: 'par',
-    nota: 'Es distinto del lavado normal de tenis, que es más barato.',
+    nota: 'Es distinto del lavado normal de tenis, que es más barato y por volumen.',
     sinonimos: ['lavado en seco de tenis', 'sneakers en seco', 'tenis en seco'] },
   { nombre: 'Botas — lavado en seco', categoria: 'Lavandería', precio: 300, unidad: 'par',
     sinonimos: ['botas', 'bota'] },

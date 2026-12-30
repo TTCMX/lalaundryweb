@@ -247,10 +247,7 @@
   max-width: 1100px;
   margin: 0 auto;
   display: grid;
-  /* Una sola promo desde 2027 (la de tenis se acabó): centrada y a lo ancho
-     de una tarjeta, no estirada a toda la página. */
-  grid-template-columns: minmax(0, 560px);
-  justify-content: center;
+  grid-template-columns: 1.3fr 1fr;
   gap: 24px;
   align-items: start;
 }
