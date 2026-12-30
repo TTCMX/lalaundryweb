@@ -10,8 +10,10 @@
 //     cambió solo en la página (decisión de Jaime) y la caja se pone al día
 //     en /admin: mientras tanto este aviso es el que lo recuerda.
 //
-//   · Costo de envío: del SKU "Transporte Zona X" de la misma base, que es lo
-//     que la caja cobra. Si no está, el de agenda.js.
+//   · Costo de envío: de COSTO_TRANSPORTE_POR_ZONA en agenda.js, igual que
+//     /cobertura y Burbu. Hasta el 31-dic-2026 salía del SKU "Transporte Zona
+//     X" de la caja, así que /agendar podía decir un costo y /cobertura otro.
+//     Ahora el SKU solo sirve para avisar en los logs si la caja difiere.
 //
 //   · Envío gratis desde: de MINIMO_POR_ZONA en agenda.js, la configuración
 //     por zona que también usa Burbu. No hay SKU para esto.
@@ -60,24 +62,29 @@ export function tarifasDeTablas({ skus = [] } = {}) {
   const tenis = base.tenis;
 
   // ── Transporte por zona ──
-  const transporte = { ...base.transporte };
+  // Igual que los tenis: se enseña el costo del sitio y la tabla solo avisa.
+  const difieren = [];
   let transporteDeTabla = 0;
   for (const s of skus) {
     if (!activo(s)) continue;
     const m = limpio(s.sku).match(/^transporte\s+zona\s+([a-g])$/);
     const costo = Number(s.precio);
     if (m && Number.isFinite(costo) && costo >= 0) {
-      transporte[m[1].toUpperCase()] = costo;
+      const zona = m[1].toUpperCase();
       transporteDeTabla += 1;
+      if (costo !== base.transporte[zona]) difieren.push(`${zona} ${pesos(costo)} (sitio ${pesos(base.transporte[zona])})`);
     }
   }
+  if (difieren.length) {
+    avisos.push(`La caja cobra otro envío en: ${difieren.join(', ')}. Se enseña el del sitio: hay que actualizar los SKUs "Transporte Zona X" en /admin.`);
+  }
   if (transporteDeTabla < ZONAS.length) {
-    avisos.push(`Solo ${transporteDeTabla} de ${ZONAS.length} zonas tienen SKU "Transporte Zona X"; las demás usan el costo del código.`);
+    avisos.push(`Solo ${transporteDeTabla} de ${ZONAS.length} zonas tienen SKU "Transporte Zona X"; faltan en la caja.`);
   }
 
   return {
     tenis,
-    transporte,
+    transporte: base.transporte,
     minimos: { ...MINIMO_POR_ZONA },
     fuente: tenisDeTabla || transporteDeTabla ? 'tablas' : 'codigo',
     avisos,
@@ -114,8 +121,7 @@ export function estimar(tarifas, { pares = 0, zona = null } = {}) {
 export const FALTA_POCO = 200;
 export const faltaPoco = (e) => !!e && e.subtotal > 0 && e.faltan > 0 && e.faltan <= FALTA_POCO;
 
-// "desde $300 en zonas A y B, desde $600 en zonas C, D y E, y desde $900 en
-// zonas F y G" — armado de la configuración, para no escribirlo a mano.
+// "desde $450 en zonas A, B, C, D y E, y desde $900 en zonas F y G" — armado de la configuración, para no escribirlo a mano.
 export function textoEnvioGratis(minimos = MINIMO_POR_ZONA) {
   const grupos = [];
   for (const z of Object.keys(minimos)) {

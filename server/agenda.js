@@ -77,15 +77,15 @@ export const ventanaDisponible = (zona, diaSemana, rango) => {
 // la tabla de src/pages/Cobertura.jsx decía C: 300 y E: 500, y es la que lee
 // el cliente antes de agendar. O sea que a alguien de la zona C se le
 // anunciaba transporte gratis desde $300 y el formulario le sugería $500.
-// Los buenos son éstos (A y B $300; C, D y E $600; F y G $900 desde el
-// 26-nov-2026, antes E, F y G estaban en $1,000), y ahora la
-// página de cobertura se dibuja de aquí para que no vuelvan a separarse.
-export const MINIMO_POR_ZONA = { A: 300, B: 300, C: 600, D: 600, E: 600, F: 900, G: 900 };
+// Los buenos son éstos (A a E $450; F y G $900 desde el 31-dic-2026, con los
+// precios 2027; antes A y B $300, y C, D y E $600), y ahora la página de
+// cobertura se dibuja de aquí para que no vuelvan a separarse.
+export const MINIMO_POR_ZONA = { A: 450, B: 450, C: 450, D: 450, E: 450, F: 900, G: 900 };
 
 // Lo que cuesta el transporte cuando el pedido no llega al mínimo. Vivía
 // suelto en la página de cobertura, que era el único lugar del sitio que lo
 // sabía: ni el formulario ni el bot podían decirlo.
-export const COSTO_TRANSPORTE_POR_ZONA = { A: 100, B: 100, C: 180, D: 180, E: 250, F: 250, G: 250 };
+export const COSTO_TRANSPORTE_POR_ZONA = { A: 150, B: 150, C: 150, D: 150, E: 150, F: 250, G: 250 };
 
 // Las zonas más lejanas solo reciben lavandería y tenis — la tintorería no se
 // ofrece ahí, así que hay que avisarlo antes de que agenden.

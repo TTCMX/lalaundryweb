@@ -134,23 +134,28 @@ t('el modelo es Haiku 5.5, como dice el plan', MODELO === 'claude-haiku-5-5');
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'ropa', cantidad: 3 }], zona: 'C' }, {});
   t('tres kilos no llegan al mínimo de C', r.transporte.gratis === false);
-  t('y el transporte se suma al total', r.total === 150 + 180);
-  t('diciendo desde cuánto sería gratis', r.nota_transporte.includes('$600'));
+  t('y el transporte se suma al total', r.total === 150 + 150);
+  t('diciendo desde cuánto sería gratis', r.nota_transporte.includes('$450'));
 }
 {
   // Desde 2027 no hay promo de tenis: el transporte sigue la regla de la
   // zona como cualquier pedido, también en A, B y C.
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 1 }], zona: 'A' }, {});
-  t('un par en A paga el transporte de la zona', r.transporte.por === 'zona' && r.transporte.costo === 100);
-  t('el total lo incluye', r.total === 300);
+  t('un par en A paga el transporte de la zona', r.transporte.por === 'zona' && r.transporte.costo === 150);
+  t('el total lo incluye', r.total === 350);
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 2 }], zona: 'B' }, {});
-  t('dos pares ($400) ya pasan el mínimo de B', r.transporte.gratis === true && r.total === 400);
+  t('dos pares ($400) no llegan al mínimo de B', r.transporte.gratis === false && r.total === 550);
+  t('y se dice que faltan $50', r.falta_para_transporte_gratis === 50);
+}
+{
+  const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 3 }], zona: 'B' }, {});
+  t('tres pares ($600) ya no pagan envío en B', r.transporte.gratis === true && r.total === 600);
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'tenis', cantidad: 2 }], zona: 'E' }, {});
-  t('en E dos pares pagan el transporte de la zona', r.transporte.por === 'zona' && r.transporte.costo === 250);
+  t('en E dos pares pagan el transporte de la zona', r.transporte.por === 'zona' && r.transporte.costo === 150);
 }
 {
   const r = await correrHerramienta('cotizar', { articulos: [{ concepto: 'ropa', cantidad: 1 }], zona: 'Z' }, {});
@@ -184,8 +189,8 @@ t('el modelo es Haiku 5.5, como dice el plan', MODELO === 'claude-haiku-5-5');
   const r = await correrHerramienta('verificar_cobertura', { cp: '06700' }, { supabase: supabaseFalso(CP) });
   t('un CP cubierto devuelve su zona', r.cubierto === true && r.zona === 'C');
   t('y que se puede agendar directo', r.agenda_directa === true);
-  t('con el monto desde el que el transporte es gratis', r.transporte_gratis_desde === 600);
-  t('y lo que cuesta si no se llega', r.costo_transporte_si_no_llega === 180);
+  t('con el monto desde el que el transporte es gratis', r.transporte_gratis_desde === 450);
+  t('y lo que cuesta si no se llega', r.costo_transporte_si_no_llega === 150);
   t('y que sí hay tintorería en C', r.tintoreria === true);
 }
 {

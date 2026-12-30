@@ -17,12 +17,12 @@ process.env.OPS_SUPABASE_ANON_KEY = 'anon';
 const pedidas = [];
 const fetchBien = async (url) => {
   pedidas.push(url);
-  const body = [{ sku: 'Tenis Normal', precio: 200, activo: true }, { sku: 'Transporte Zona C', precio: 100, activo: true }];
+  const body = [{ sku: 'Tenis Normal', precio: 200, activo: true }, { sku: 'Transporte Zona C', precio: 150, activo: true }];
   return { ok: true, json: async () => body };
 };
 _olvidarTarifas();
 const tt = await leerTarifas({ fetchImpl: fetchBien, ahora: 1000 });
-t('lee de las tablas', tt.fuente === 'tablas' && totalTenisCon(tt, 3) === 600 && tt.transporte.C === 100);
+t('lee de las tablas', tt.fuente === 'tablas' && totalTenisCon(tt, 3) === 600 && tt.transporte.C === 150);
 t('pide los skus, y ya no los descuentos de la promo', pedidas.some((u) => u.includes('/rest/v1/skus?')) && !pedidas.some((u) => u.includes('/rest/v1/descuentos?')));
 const antes = pedidas.length;
 await leerTarifas({ fetchImpl: fetchBien, ahora: 1000 + 60_000 });
