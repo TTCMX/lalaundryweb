@@ -69,6 +69,8 @@ t('"lavado a mano" es lavado a mano', buscar('lavado a mano') === 'Lavado a mano
 t('"bolsa de mano" cae en las bolsas por nivel', CATALOGO.find((i) => i.nombre === buscar('una bolsa de mano')).categoria === 'Bolsas');
 
 // ── Lo que NO encuentra: igual de importante ──────────────────────────────
+// El envío no es un artículo: lo da la regla por zona (agenda.js).
+t('el envío no se cotiza del catálogo', buscar('envío') === null && buscar('transporte') === null);
 t('un elefante no está en el catálogo', buscar('un elefante') === null);
 t('ni una palabra suelta sin sentido', buscar('xyz') === null);
 t('el vacío no encuentra nada', buscar('') === null && buscar(null) === null);

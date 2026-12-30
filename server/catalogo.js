@@ -83,8 +83,6 @@ export const CATALOGO = [
     detalle: 'Por pieza', sinonimos: ['desmanchar', 'mancha', 'quitar mancha'] },
   { nombre: 'Planchado de mantel', categoria: 'Otros servicios', precio: 140, unidad: 'm²',
     detalle: 'Por m²', sinonimos: ['mantel', 'manteles'] },
-  { nombre: 'Transporte sencillo', categoria: 'Otros servicios', precio: 70, unidad: 'viaje',
-    sinonimos: ['envio', 'transporte'] },
   { nombre: 'Suelas amarillas', categoria: 'Otros servicios', precio: 200, unidad: 'par',
     nota: 'Para suelas que ya se pusieron amarillas.', sinonimos: ['suela amarilla', 'blanquear suelas'] },
   { nombre: 'Lavado a mano', categoria: 'Otros servicios', precio: 70, unidad: 'prenda',
